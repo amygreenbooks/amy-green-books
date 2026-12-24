@@ -3,9 +3,36 @@
 import { useState } from "react";
 
 import cn from "classnames";
+import Script from "next/script";
 
 import styles from "./contact.module.css";
 import ContactSuccess from "./contactSuccess";
+
+const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready: (callback: () => void) => void;
+      execute: (
+        siteKey: string,
+        options: { action: string },
+      ) => Promise<string>;
+    };
+  }
+}
+
+const getRecaptchaToken = (siteKey: string) =>
+  new Promise<string>((resolve, reject) => {
+    const { grecaptcha } = window;
+    if (!grecaptcha) {
+      reject(new Error("reCAPTCHA has not loaded"));
+      return;
+    }
+    grecaptcha.ready(() => {
+      grecaptcha.execute(siteKey, { action: "contact" }).then(resolve, reject);
+    });
+  });
 
 const subject = (formState: { name: string }) =>
   `New submission from ${formState.name}`;
@@ -34,10 +61,16 @@ export default function ContactForm({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitting(true);
+    setError(null);
     const form = event.currentTarget;
 
     try {
-      await fetch(form.action, {
+      // Formspree verifies this token using the secret key set on the form
+      const token = recaptchaSiteKey
+        ? await getRecaptchaToken(recaptchaSiteKey)
+        : undefined;
+
+      const response = await fetch(form.action, {
         method: form.method,
         headers: {
           Accept: "application/json",
@@ -46,15 +79,16 @@ export default function ContactForm({
         body: JSON.stringify({
           ...formState,
           subject: subject(formState),
+          "g-recaptcha-response": token,
         }),
       });
+      if (!response.ok) {
+        throw new Error(`Form submission failed: ${response.status}`);
+      }
       setSuccess(true);
     } catch (error) {
-      if (error instanceof Error) {
-        setError(error.message);
-      } else {
-        setError("Unable to submit the contact form");
-      }
+      console.error(error);
+      setError("Unable to submit the contact form. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -62,6 +96,11 @@ export default function ContactForm({
 
   return (
     <div className="relative z-0 ph3">
+      {recaptchaSiteKey && (
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
+        />
+      )}
       <article
         className={cn(`mw6 center pa3 mt4 mb5 paper-1 br1 bg-white`, {
           [styles.envelope]: success,
