@@ -1,3 +1,7 @@
+"use client";
+
+import posthog from "posthog-js";
+
 interface SocialIconProps {
   svg: string;
   link: string;
@@ -9,6 +13,12 @@ export default function SocialIcon({ svg, link, name }: SocialIconProps) {
     <li className="dib ph2 raise">
       <a
         href={link}
+        onClick={() =>
+          posthog.capture("social_link_clicked", {
+            network: name,
+            link_url: link,
+          })
+        }
         target="_blank"
         rel="noreferrer"
         className="link bg-off-white black db relative br-100 pa2"

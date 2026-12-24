@@ -1,3 +1,7 @@
+"use client";
+
+import posthog from "posthog-js";
+
 import styles from "./retailer.module.css";
 import CldImage from "../CldImage";
 
@@ -17,6 +21,12 @@ export default function Retailer({
         target="_blank"
         rel="noreferrer"
         href={link}
+        onClick={() =>
+          posthog.capture("retailer_link_clicked", {
+            retailer_name: name,
+            link_url: link,
+          })
+        }
       >
         <CldImage
           width={300}

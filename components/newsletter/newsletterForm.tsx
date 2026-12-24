@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import posthog from "posthog-js";
+
 export default function NewsletterForm({ id }: { id: string }) {
   const [success, setSuccess] = useState(false);
 
@@ -9,6 +11,8 @@ export default function NewsletterForm({ id }: { id: string }) {
     const win = window as unknown as Record<string, () => void>;
     win[`ml_webform_success_${id}`] = function () {
       setSuccess(true);
+      posthog.capture("newsletter_subscribed", { form_id: id });
+      posthog.logger.info("newsletter subscription succeeded", { form_id: id });
     };
 
     return () => {
