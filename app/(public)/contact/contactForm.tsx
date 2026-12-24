@@ -205,6 +205,29 @@ export default function ContactForm({
                   <p className={cn(styles.error, "mb0 mt2 b tc")}>{error}</p>
                 </div>
               )}
+              {recaptchaSiteKey && (
+                <p className="f6 tc mb0 mt3">
+                  This site is protected by reCAPTCHA and the Google{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    className="link underline"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href="https://policies.google.com/terms"
+                    className="link underline"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Terms of Service
+                  </a>{" "}
+                  apply.
+                </p>
+              )}
             </form>
           </>
         )}
