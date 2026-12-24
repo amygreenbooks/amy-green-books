@@ -115,7 +115,7 @@ export default function ContactForm({
         />
       )}
       <article
-        className={cn(`mw6 center pa3 mt4 mb5 paper-1 br1 bg-white`, {
+        className={cn(`mw6 center pa3 mt4 mb3 paper-1 br1 bg-white`, {
           [styles.envelope]: success,
           [styles.letter]: !success,
         })}
@@ -205,33 +205,36 @@ export default function ContactForm({
                   <p className={cn(styles.error, "mb0 mt2 b tc")}>{error}</p>
                 </div>
               )}
-              {recaptchaSiteKey && (
-                <p className="f6 tc mb0 mt3">
-                  This site is protected by reCAPTCHA and the Google{" "}
-                  <a
-                    href="https://policies.google.com/privacy"
-                    className="link underline"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Privacy Policy
-                  </a>{" "}
-                  and{" "}
-                  <a
-                    href="https://policies.google.com/terms"
-                    className="link underline"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Terms of Service
-                  </a>{" "}
-                  apply.
-                </p>
-              )}
             </form>
           </>
         )}
       </article>
+      {recaptchaSiteKey && (
+        <p
+          className="mw6 center ph3 tc grey-3 mt0 mb5"
+          style={{ fontSize: "0.65rem" }}
+        >
+          This site is protected by reCAPTCHA and the Google{" "}
+          <a
+            href="https://policies.google.com/privacy"
+            className="link underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://policies.google.com/terms"
+            className="link underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Terms of Service
+          </a>{" "}
+          apply.
+        </p>
+      )}
     </div>
   );
 }
