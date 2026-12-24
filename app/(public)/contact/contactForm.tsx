@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import cn from "classnames";
 import Script from "next/script";
+import posthog from "posthog-js";
 
 import styles from "./contact.module.css";
 import ContactSuccess from "./contactSuccess";
@@ -86,8 +87,20 @@ export default function ContactForm({
         throw new Error(`Form submission failed: ${response.status}`);
       }
       setSuccess(true);
+      posthog.capture("contact_form_submitted", {
+        recaptcha_enabled: Boolean(recaptchaSiteKey),
+      });
+      posthog.logger.info("contact form submitted", {
+        recaptcha_enabled: Boolean(recaptchaSiteKey),
+      });
     } catch (error) {
       console.error(error);
+      posthog.capture("contact_form_failed", {
+        error_message: error instanceof Error ? error.message : "unknown",
+      });
+      posthog.logger.error("contact form submission failed", {
+        error_message: error instanceof Error ? error.message : "unknown",
+      });
       setError("Unable to submit the contact form. Please try again.");
     } finally {
       setSubmitting(false);
