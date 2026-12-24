@@ -6,7 +6,7 @@ const token = rawToken?.trim();
 
 if (token) {
   posthog.init(token, {
-    // The site is a static export, so Next.js rewrites are unavailable and events go straight to PostHog.
+    // The static export has no Next.js rewrites. Production proxies through /relay (see netlify.toml).
     api_host:
       process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() ||
       "https://us.i.posthog.com",

@@ -6,3 +6,30 @@
   NODE_VERSION = "26.13.0"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
   GIT_LFS_ENABLED = "true"
+
+# Only the production site uses the PostHog proxy. Netlify proxying breaks event
+# requests on *.netlify.app domains, so previews send to PostHog directly.
+[context.production.environment]
+  NEXT_PUBLIC_POSTHOG_HOST = "/relay"
+
+# Reverse proxy for PostHog (US). The asset rules must stay above the catch-all.
+[[redirects]]
+  from = "/relay/static/*"
+  to = "https://us-assets.i.posthog.com/static/:splat"
+  host = "us-assets.i.posthog.com"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/relay/array/*"
+  to = "https://us-assets.i.posthog.com/array/:splat"
+  host = "us-assets.i.posthog.com"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/relay/*"
+  to = "https://us.i.posthog.com/:splat"
+  host = "us.i.posthog.com"
+  status = 200
+  force = true
