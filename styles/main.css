@@ -113,3 +113,8 @@
     transform: rotate(360deg);
   }
 }
+
+/* Hidden because the contact form shows the reCAPTCHA notice as text instead */
+.grecaptcha-badge {
+  visibility: hidden;
+}
