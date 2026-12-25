@@ -16,6 +16,10 @@ import SendAnimation, {
 
 const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
+// TEMPORARY, DO NOT MERGE: pretends to send so the animation can be tested.
+// Nothing reaches Formspree or PostHog while this is true.
+const FAKE_SUBMIT: boolean = true;
+
 declare global {
   interface Window {
     grecaptcha?: {
@@ -72,6 +76,16 @@ export default function ContactForm({
     setSubmitting(true);
     setError(null);
     const form = event.currentTarget;
+
+    if (FAKE_SUBMIT) {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      if (letterRef.current && !prefersReducedMotion()) {
+        setSentLetter(snapshotLetter(letterRef.current));
+      }
+      setSuccess(true);
+      setSubmitting(false);
+      return;
+    }
 
     try {
       // Formspree verifies this token using the secret key set on the form
