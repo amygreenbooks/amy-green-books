@@ -114,6 +114,8 @@ export type BookType = {
   releaseDate?: string;
   image: string;
   spineImage?: string;
+  /** Path in /public to the back, spine and front as one image, cropped to trim */
+  wrapImage?: string;
   retailers: Retailer[];
   endorsements: Endorsement[];
   paperTint?: string;

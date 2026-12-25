@@ -3,6 +3,9 @@
   grid-template-rows: repeat(3, auto) 3rem repeat(3, auto);
   grid-column-gap: 0px;
   grid-row-gap: 0px;
+  /* The 3D book's canvas is wider than a phone. Not "hidden", which would stop
+     the cover from being sticky */
+  overflow-x: clip;
 }
 
 .header,

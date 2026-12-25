@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 
+import Book3d from "@/components/book/book3d";
 import BookCover from "@/components/book/bookCover";
 import BookNavigation from "@/components/book/bookNavigation";
 import Endorsements from "@/components/book/endorsements";
@@ -18,6 +19,11 @@ import { author, domain } from "@/lib/siteConfig";
 
 import styles from "./book.module.css";
 
+const stickyStyle = {
+  position: "sticky",
+  top: "calc(min(10rem, 20vh))",
+} as const;
+
 type BookPageParams = Promise<{ slug: string }>;
 
 export default async function BookPage({ params }: { params: BookPageParams }) {
@@ -31,6 +37,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
     title,
     image,
     spineImage,
+    wrapImage,
     retailers,
     endorsements,
     paperTint,
@@ -56,15 +63,22 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
       </header>
 
       <div className={styles.image}>
-        <BookCover
-          title={`Cover for ${title}`}
-          image={image}
-          spineImage={spineImage}
-          style={{
-            position: "sticky",
-            top: "calc(min(10rem, 20vh))",
-          }}
-        />
+        {wrapImage ? (
+          <Book3d
+            title={`Cover for ${title}`}
+            image={image}
+            spineImage={spineImage}
+            wrapImage={wrapImage}
+            style={stickyStyle}
+          />
+        ) : (
+          <BookCover
+            title={`Cover for ${title}`}
+            image={image}
+            spineImage={spineImage}
+            style={stickyStyle}
+          />
+        )}
       </div>
 
       {bookData.content && (

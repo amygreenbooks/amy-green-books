@@ -1,0 +1,69 @@
+.book {
+  margin: 0.5rem 0;
+}
+
+.stage {
+  position: relative;
+  display: flow-root;
+}
+
+.stage .fallback {
+  margin-top: 0;
+  margin-bottom: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Larger than the stage so the book has room to turn without being clipped */
+.canvas {
+  position: absolute;
+  inset: -15% -20%;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ready .stage {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ready .stage:active {
+  cursor: grabbing;
+}
+
+.ready .fallback {
+  opacity: 0;
+}
+
+.ready .canvas {
+  opacity: 1;
+}
+
+.flip {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Keeps its space so nothing shifts when the 3D book is ready */
+.flip:disabled {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion) {
+  .stage .fallback,
+  .canvas {
+    transition: none;
+  }
+}
