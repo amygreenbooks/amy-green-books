@@ -1,21 +1,21 @@
 /*
  * Timeline
- *   0.0s  bottom third folds up, then the top third folds down over it
- *   0.6s  folded letter lifts while the open envelope arrives below it
- *   1.4s  letter slides into the envelope
- *   2.0s  flap closes, wax seal is pressed on
- *   2.6s  stage shrinks to the size of the envelope
+ *   0.0s  bottom half folds up over the top half
+ *   0.45s folded letter shrinks a little while the open envelope arrives below
+ *   1.15s letter slides into the envelope
+ *   1.75s flap closes, wax seal is pressed on
+ *   2.35s stage shrinks to the size of the envelope
  */
 .stage {
   --envelope-height: 20rem;
-  --panel-height: calc(var(--letter-height) / 3);
+  --panel-height: calc(var(--letter-height) / 2);
   --paper: linear-gradient(#f7f5f1, #fdfcfa);
 
   position: relative;
   height: var(--letter-height);
   /* Clears the fixed nav */
   scroll-margin-top: 7rem;
-  animation: settle 0.5s 2.6s ease-in-out both;
+  animation: settle 0.5s 2.35s ease-in-out both;
 }
 
 @keyframes settle {
@@ -30,28 +30,30 @@
   position: absolute;
   inset: 0;
   z-index: 3;
+  /* The middle of the folded letter, which only covers the top half */
+  transform-origin: 50% 25%;
   animation:
-    lift 0.6s 0.6s ease-in-out both,
-    insert 0.6s 1.4s ease-in forwards,
-    vanish 0.01s 2.35s forwards;
+    shrink 0.5s 0.45s ease-in-out both,
+    insert 0.6s 1.15s ease-in forwards,
+    vanish 0.01s 2.1s forwards;
 }
 
-@keyframes lift {
+@keyframes shrink {
   to {
-    transform: translateY(calc(-1 * var(--panel-height))) scale(0.9);
+    transform: scale(var(--letter-scale));
   }
 }
 
-/* Ends with the folded letter centered in the envelope, short enough to hide */
+/* Ends with the folded letter centered in the envelope */
 @keyframes insert {
   from {
-    transform: translateY(calc(-1 * var(--panel-height))) scale(0.9);
+    transform: scale(var(--letter-scale));
   }
   to {
     transform: translateY(
-        calc(var(--letter-height) / 2 - var(--envelope-height) / 2)
+        calc(var(--letter-height) * 0.75 - var(--envelope-height) / 2)
       )
-      scale(0.9);
+      scale(var(--letter-scale));
   }
 }
 
@@ -83,6 +85,8 @@
 }
 
 .back {
+  /* Slightly oversized so the front half never peeks out around it */
+  inset: -1px;
   background: var(--paper);
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
   overflow: visible;
@@ -96,30 +100,19 @@
   top: 0;
 }
 
-.middle {
-  top: var(--panel-height);
-}
-
-.middle .slice {
-  top: calc(-1 * var(--panel-height));
+.top {
+  top: 0;
 }
 
 .bottom {
-  top: calc(2 * var(--panel-height));
+  top: var(--panel-height);
   transform-origin: top;
   z-index: 1;
-  animation: fold-up 0.55s ease-in-out both;
+  animation: fold-up 0.6s ease-in-out both;
 }
 
 .bottom .slice {
-  top: calc(-2 * var(--panel-height));
-}
-
-.top {
-  top: 0;
-  transform-origin: bottom;
-  z-index: 2;
-  animation: fold-down 0.55s 0.35s ease-in-out both;
+  top: calc(-1 * var(--panel-height));
 }
 
 @keyframes fold-up {
@@ -128,15 +121,6 @@
   }
   to {
     transform: perspective(1200px) rotateX(180deg);
-  }
-}
-
-@keyframes fold-down {
-  from {
-    transform: perspective(1200px) rotateX(0deg);
-  }
-  to {
-    transform: perspective(1200px) rotateX(-180deg);
   }
 }
 
@@ -156,7 +140,7 @@
 
 .inside,
 .pocket {
-  animation: arrive 0.6s 0.7s ease-out both;
+  animation: arrive 0.6s 0.45s ease-out both;
 }
 
 @keyframes arrive {
@@ -181,8 +165,8 @@
   transform-origin: top;
   transform-style: preserve-3d;
   animation:
-    arrive-open 0.6s 0.7s ease-out both,
-    close 0.45s 2s ease-in-out forwards;
+    arrive-open 0.6s 0.45s ease-out both,
+    close 0.45s 1.75s ease-in-out forwards;
 }
 
 @keyframes arrive-open {
@@ -212,7 +196,7 @@
   clip-path: polygon(0 0, 100% 0, 50% 50%);
   backface-visibility: hidden;
   /* Faded here because opacity on the flap itself would flatten its 3D */
-  animation: appear 0.6s 0.7s ease-out both;
+  animation: appear 0.6s 0.45s ease-out both;
 }
 
 .flapBack {
@@ -231,11 +215,11 @@
 }
 
 .success > span {
-  animation: stamp 0.3s 2.4s ease-in both;
+  animation: stamp 0.3s 2.15s ease-in both;
 }
 
 .success > div {
-  animation: appear 0.35s 2.65s ease-out both;
+  animation: appear 0.35s 2.4s ease-out both;
 }
 
 @keyframes stamp {

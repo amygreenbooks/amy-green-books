@@ -10,6 +10,9 @@ import contactStyles from "./contact.module.css";
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Tallest folded letter, in pixels, that the 20rem envelope can hide */
+const MAX_FOLDED_HEIGHT = 300;
+
 export type LetterSnapshot = { node: HTMLElement; height: number };
 
 /** Copies the letter as it looks right now, including what was typed in it. */
@@ -19,7 +22,7 @@ export const snapshotLetter = (letter: HTMLElement): LetterSnapshot => {
   return { node, height: letter.offsetHeight };
 };
 
-/** One third of the letter. Each third shows a different slice of the copy. */
+/** One half of the letter. Each half shows a different slice of the copy. */
 function Panel({ letter, className }: { letter: Node; className: string }) {
   const ref = useCallback(
     (element: HTMLDivElement | null) => {
@@ -39,7 +42,7 @@ function Panel({ letter, className }: { letter: Node; className: string }) {
 }
 
 /**
- * Folds the letter in thirds, slides it into the envelope, then closes and
+ * Folds the letter in half, slides it into the envelope, then closes and
  * seals it. The last frame matches the static envelope that replaces it.
  */
 export default function SendAnimation({
@@ -66,16 +69,20 @@ export default function SendAnimation({
     <div
       ref={stageRef}
       className={cn("mw6 center mt4 mb3", styles.stage)}
-      style={{ "--letter-height": `${height}px` } as CSSProperties}
+      style={
+        {
+          "--letter-height": `${height}px`,
+          "--letter-scale": Math.min(0.9, MAX_FOLDED_HEIGHT / (height / 2)),
+        } as CSSProperties
+      }
       // The stage's own animation is the last step: shrinking to envelope size
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) onDone();
       }}
     >
       <div className={styles.letter} inert>
-        <Panel letter={node} className={styles.middle} />
-        <Panel letter={node} className={styles.bottom} />
         <Panel letter={node} className={styles.top} />
+        <Panel letter={node} className={styles.bottom} />
       </div>
       <div className={cn("paper-1 br1", styles.inside)} />
       <div className={styles.flap}>
