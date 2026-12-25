@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import cn from "classnames";
 import Script from "next/script";
@@ -8,6 +8,11 @@ import posthog from "posthog-js";
 
 import styles from "./contact.module.css";
 import ContactSuccess from "./contactSuccess";
+import SendAnimation, {
+  LetterSnapshot,
+  prefersReducedMotion,
+  snapshotLetter,
+} from "./sendAnimation";
 
 const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
@@ -51,6 +56,9 @@ export default function ContactForm({
   });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  // Set only while the letter is being folded into the envelope
+  const [sentLetter, setSentLetter] = useState<LetterSnapshot | null>(null);
+  const letterRef = useRef<HTMLElement>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (
@@ -86,6 +94,9 @@ export default function ContactForm({
       if (!response.ok) {
         throw new Error(`Form submission failed: ${response.status}`);
       }
+      if (letterRef.current && !prefersReducedMotion()) {
+        setSentLetter(snapshotLetter(letterRef.current));
+      }
       setSuccess(true);
       posthog.capture("contact_form_submitted", {
         recaptcha_enabled: Boolean(recaptchaSiteKey),
@@ -114,101 +125,110 @@ export default function ContactForm({
           src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}
         />
       )}
-      <article
-        className={cn(`mw6 center pa3 mt4 mb3 paper-1 br1 bg-white`, {
-          [styles.envelope]: success,
-          [styles.letter]: !success,
-        })}
-      >
-        {success ? (
-          <ContactSuccess />
-        ) : (
-          <>
-            {content && <div className="cms mb4">{content}</div>}
-            <form
-              method="POST"
-              action="https://formspree.io/f/xwkgqnoo"
-              onSubmit={handleSubmit}
-            >
-              <input name="subject" type="hidden" value={subject(formState)} />
-              <p className="dn">
-                <label>
-                  Don&apos;t fill this out if you&apos;re human:{" "}
-                  <input
-                    name="_gotcha"
-                    value={formState["_gotcha"]}
-                    onChange={handleChange}
-                    disabled={submitting}
-                  />
-                </label>
-              </p>
-              <div className="flex-l mhn1-l">
-                <div className="ph1-l w-50-l relative">
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Name"
-                    className="input w-100 mb2"
-                    value={formState.name}
-                    onChange={handleChange}
-                    disabled={submitting}
-                  />
-                  <label htmlFor="name" className="label">
-                    Name
-                  </label>
-                </div>
-                <div className="ph1-l w-50-l relative">
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Email"
-                    className="input w-100 mb2"
-                    value={formState.email}
-                    onChange={handleChange}
-                    disabled={submitting}
-                  />
-                  <label htmlFor="email" className="label">
-                    Email
-                  </label>
-                </div>
-              </div>
-
-              <div className="relative">
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="Your message"
-                  rows={8}
-                  cols={80}
-                  className="textarea w-100"
-                  value={formState.message}
-                  onChange={handleChange}
-                  disabled={submitting}
+      {sentLetter ? (
+        <SendAnimation letter={sentLetter} onDone={() => setSentLetter(null)} />
+      ) : (
+        <article
+          ref={letterRef}
+          className={cn(`mw6 center pa3 mt4 mb3 paper-1 br1 bg-white`, {
+            [styles.envelope]: success,
+            [styles.letter]: !success,
+          })}
+        >
+          {success ? (
+            <ContactSuccess />
+          ) : (
+            <>
+              {content && <div className="cms mb4">{content}</div>}
+              <form
+                method="POST"
+                action="https://formspree.io/f/xwkgqnoo"
+                onSubmit={handleSubmit}
+              >
+                <input
+                  name="subject"
+                  type="hidden"
+                  value={subject(formState)}
                 />
-                <label htmlFor="message" className="label">
-                  Your message
-                </label>
-              </div>
-              <div className="tc">
-                <button
-                  type="submit"
-                  className="btn w-100 w-auto-ns raise"
-                  disabled={submitting}
-                >
-                  Submit
-                </button>
-              </div>
-              {error && (
-                <div>
-                  <p className={cn(styles.error, "mb0 mt2 b tc")}>{error}</p>
+                <p className="dn">
+                  <label>
+                    Don&apos;t fill this out if you&apos;re human:{" "}
+                    <input
+                      name="_gotcha"
+                      value={formState["_gotcha"]}
+                      onChange={handleChange}
+                      disabled={submitting}
+                    />
+                  </label>
+                </p>
+                <div className="flex-l mhn1-l">
+                  <div className="ph1-l w-50-l relative">
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      placeholder="Name"
+                      className="input w-100 mb2"
+                      value={formState.name}
+                      onChange={handleChange}
+                      disabled={submitting}
+                    />
+                    <label htmlFor="name" className="label">
+                      Name
+                    </label>
+                  </div>
+                  <div className="ph1-l w-50-l relative">
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="Email"
+                      className="input w-100 mb2"
+                      value={formState.email}
+                      onChange={handleChange}
+                      disabled={submitting}
+                    />
+                    <label htmlFor="email" className="label">
+                      Email
+                    </label>
+                  </div>
                 </div>
-              )}
-            </form>
-          </>
-        )}
-      </article>
+
+                <div className="relative">
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Your message"
+                    rows={8}
+                    cols={80}
+                    className="textarea w-100"
+                    value={formState.message}
+                    onChange={handleChange}
+                    disabled={submitting}
+                  />
+                  <label htmlFor="message" className="label">
+                    Your message
+                  </label>
+                </div>
+                <div className="tc">
+                  <button
+                    type="submit"
+                    className="btn w-100 w-auto-ns raise"
+                    disabled={submitting}
+                  >
+                    Submit
+                  </button>
+                </div>
+                {error && (
+                  <div>
+                    <p className={cn(styles.error, "mb0 mt2 b tc")}>{error}</p>
+                  </div>
+                )}
+              </form>
+            </>
+          )}
+        </article>
+      )}
       {recaptchaSiteKey && (
         <p
           className="mw6 center ph3 tc grey-3 mt0 mb5"

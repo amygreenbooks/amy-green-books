@@ -1,0 +1,255 @@
+/*
+ * Timeline
+ *   0.0s  bottom third folds up, then the top third folds down over it
+ *   0.6s  folded letter lifts while the open envelope arrives below it
+ *   1.4s  letter slides into the envelope
+ *   2.0s  flap closes, wax seal is pressed on
+ *   2.6s  stage shrinks to the size of the envelope
+ */
+.stage {
+  --envelope-height: 20rem;
+  --panel-height: calc(var(--letter-height) / 3);
+  --paper: linear-gradient(#f7f5f1, #fdfcfa);
+
+  position: relative;
+  height: var(--letter-height);
+  /* Clears the fixed nav */
+  scroll-margin-top: 7rem;
+  animation: settle 0.5s 2.6s ease-in-out both;
+}
+
+@keyframes settle {
+  to {
+    height: var(--envelope-height);
+  }
+}
+
+/* Letter */
+
+.letter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  animation:
+    lift 0.6s 0.6s ease-in-out both,
+    insert 0.6s 1.4s ease-in forwards,
+    vanish 0.01s 2.35s forwards;
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(calc(-1 * var(--panel-height))) scale(0.9);
+  }
+}
+
+/* Ends with the folded letter centered in the envelope, short enough to hide */
+@keyframes insert {
+  from {
+    transform: translateY(calc(-1 * var(--panel-height))) scale(0.9);
+  }
+  to {
+    transform: translateY(
+        calc(var(--letter-height) / 2 - var(--envelope-height) / 2)
+      )
+      scale(0.9);
+  }
+}
+
+@keyframes vanish {
+  to {
+    visibility: hidden;
+  }
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--panel-height);
+  transform-style: preserve-3d;
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+/* Keeps the letter's striped border, which has a negative z-index, in view */
+.front {
+  isolation: isolate;
+}
+
+.back {
+  background: var(--paper);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  overflow: visible;
+  transform: rotateX(180deg);
+}
+
+.slice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.middle {
+  top: var(--panel-height);
+}
+
+.middle .slice {
+  top: calc(-1 * var(--panel-height));
+}
+
+.bottom {
+  top: calc(2 * var(--panel-height));
+  transform-origin: top;
+  z-index: 1;
+  animation: fold-up 0.55s ease-in-out both;
+}
+
+.bottom .slice {
+  top: calc(-2 * var(--panel-height));
+}
+
+.top {
+  top: 0;
+  transform-origin: bottom;
+  z-index: 2;
+  animation: fold-down 0.55s 0.35s ease-in-out both;
+}
+
+@keyframes fold-up {
+  from {
+    transform: perspective(1200px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(1200px) rotateX(180deg);
+  }
+}
+
+@keyframes fold-down {
+  from {
+    transform: perspective(1200px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(1200px) rotateX(-180deg);
+  }
+}
+
+/* Envelope: inside and flap sit behind the letter, the pocket in front */
+
+/* Nested so these win over .envelope's position whatever the CSS order */
+.stage .inside,
+.stage .flap,
+.stage .pocket,
+.stage .success {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--envelope-height);
+}
+
+.inside,
+.pocket {
+  animation: arrive 0.6s 0.7s ease-out both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+.inside {
+  z-index: 1;
+  background: linear-gradient(#d9d3c8, #ece8e0);
+}
+
+.pocket {
+  z-index: 4;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  z-index: 2;
+  transform-origin: top;
+  transform-style: preserve-3d;
+  animation:
+    arrive-open 0.6s 0.7s ease-out both,
+    close 0.45s 2s ease-in-out forwards;
+}
+
+@keyframes arrive-open {
+  from {
+    transform: translateY(3rem) perspective(1200px) rotateX(180deg);
+  }
+  to {
+    transform: perspective(1200px) rotateX(180deg);
+  }
+}
+
+@keyframes close {
+  from {
+    z-index: 5;
+    transform: perspective(1200px) rotateX(180deg);
+  }
+  to {
+    z-index: 5;
+    transform: perspective(1200px) rotateX(0deg);
+  }
+}
+
+.flap .flapFront,
+.flap .flapBack {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  backface-visibility: hidden;
+  /* Faded here because opacity on the flap itself would flatten its 3D */
+  animation: appear 0.6s 0.7s ease-out both;
+}
+
+.flapBack {
+  background: linear-gradient(#e4dfd5, #f3f0ea 50%);
+  transform: rotateY(180deg);
+}
+
+/* Seal and message */
+
+.success :global(.cms) h2 {
+  margin-top: 0;
+}
+
+.success {
+  z-index: 6;
+}
+
+.success > span {
+  animation: stamp 0.3s 2.4s ease-in both;
+}
+
+.success > div {
+  animation: appear 0.35s 2.65s ease-out both;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
