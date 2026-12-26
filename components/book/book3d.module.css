@@ -2,6 +2,14 @@
   margin: 0.5rem 0;
 }
 
+/* Keeps the shadow off the text while the page is a single column. In the grid
+   layout, extra height here would stop the book short of the retailers */
+@media screen and (max-width: 49.99em) {
+  .book {
+    margin-bottom: 4.5rem;
+  }
+}
+
 .stage {
   position: relative;
   display: flow-root;
@@ -40,26 +48,6 @@
 
 .ready .canvas {
   opacity: 1;
-}
-
-.flip {
-  position: relative;
-  z-index: 2;
-  display: block;
-  margin: 5rem auto 0;
-  padding: 0.5rem 0.75rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 0.875rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Keeps its space so nothing shifts when the 3D book is ready */
-.flip:disabled {
-  visibility: hidden;
 }
 
 @media (prefers-reduced-motion) {

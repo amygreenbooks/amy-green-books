@@ -31,7 +31,6 @@ const Book3d = ({
   const sceneRef = useRef<BookScene | null>(null);
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const [showingBack, setShowingBack] = useState(false);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -50,7 +49,6 @@ const Book3d = ({
       sceneRef.current = null;
       pointer.current = null;
       setReady(false);
-      setShowingBack(false);
     };
 
     (async () => {
@@ -58,7 +56,6 @@ const Book3d = ({
         const { createBookScene } = await import("./bookScene");
         if (cancelled) return;
         const created = await createBookScene(canvas, wrapImage, {
-          onFacingChange: setShowingBack,
           onContextLost: teardown,
         });
         if (cancelled) {
@@ -120,18 +117,6 @@ const Book3d = ({
         />
         <div ref={canvasRef} className={styles.canvas} aria-hidden="true" />
       </div>
-      <button
-        type="button"
-        className={styles.flip}
-        disabled={!ready}
-        onClick={() =>
-          sceneRef.current?.flip(
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          )
-        }
-      >
-        {showingBack ? "See the front" : "See the back"}
-      </button>
     </div>
   );
 };

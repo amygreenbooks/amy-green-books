@@ -33,7 +33,6 @@ const SPINE_RADIUS = 0.05;
 const VIEW_DISTANCE_PX = 1800;
 
 const FRONT_YAW = MathUtils.degToRad(27);
-const BACK_YAW = Math.PI - FRONT_YAW;
 const MAX_PITCH = MathUtils.degToRad(20);
 const CAMERA_ELEVATION = MathUtils.degToRad(8);
 
@@ -49,7 +48,6 @@ export type BookScene = {
   grab: () => void;
   drag: (dx: number, dy: number) => void;
   release: () => void;
-  flip: (animate: boolean) => void;
   dispose: () => void;
 };
 
@@ -286,10 +284,8 @@ export async function createBookScene(
   container: HTMLElement,
   wrapImage: string,
   {
-    onFacingChange,
     onContextLost,
   }: {
-    onFacingChange: (showingBack: boolean) => void;
     onContextLost: () => void;
   },
 ): Promise<BookScene> {
@@ -374,7 +370,6 @@ export async function createBookScene(
   let targetPitch = pitch;
   let velocity = 0;
   let held = false;
-  let showingBack = false;
   let distance = 1;
   let frame = 0;
   let lastTime = 0;
@@ -384,12 +379,6 @@ export async function createBookScene(
     book.rotation.set(pitch, yaw, 0);
     floorShadow.update(book.rotation);
     renderer.render(scene, camera);
-
-    const nowShowingBack = Math.cos(targetYaw) < 0;
-    if (nowShowingBack !== showingBack) {
-      showingBack = nowShowingBack;
-      onFacingChange(showingBack);
-    }
   };
 
   // Only runs while something is moving, so an idle book costs nothing
@@ -476,18 +465,6 @@ export async function createBookScene(
       held = false;
       // A pause before letting go means "leave it here", not a throw
       if (performance.now() - lastDragTime > 80) velocity = 0;
-      wake();
-    },
-    flip(animate) {
-      velocity = 0;
-      const base = showingBack ? FRONT_YAW : BACK_YAW;
-      const turn = Math.PI * 2;
-      targetYaw = base + Math.round((yaw - base) / turn) * turn;
-      targetPitch = 0;
-      if (!animate) {
-        yaw = targetYaw;
-        pitch = targetPitch;
-      }
       wake();
     },
     dispose() {
