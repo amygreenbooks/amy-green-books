@@ -49,6 +49,13 @@ collections: # A list of collections the CMS should be able to edit
           widget: "image",
           required: false,
         }
+      - {
+          label: "Full Cover Wrap Path",
+          name: "wrapImage",
+          widget: "string",
+          required: false,
+          hint: "Back, spine and front in one image cropped to the trim marks, saved in public/book-wraps. Turns on the 3D book.",
+        }
       - { label: "Body", name: "body", widget: "markdown" }
       - label: Retailers
         name: retailers

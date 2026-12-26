@@ -11,6 +11,7 @@ description: >-
   blurred, she must decide where her heart truly lies.
 image: /things-we-didnt-say
 spineImage: /things-we-didnt-say-spine
+wrapImage: /book-wraps/things-we-didnt-say.webp
 paperTint: rgb(210 34 42 / 32%)
 retailers:
   - image: Amazon

@@ -25,13 +25,15 @@
     "postcss-preset-env": "^11.6.2",
     "posthog-js": "^1.467.9",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.4.5",
     "@types/lodash.throttle": "^4.1.9",
     "@types/node": "26.6.6",
     "@types/react": "^19.3.0",
+    "@types/three": "^0.188.0",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
     "eslint": "^9.39.5",
