@@ -3,6 +3,7 @@ import {
   BufferGeometry,
   CanvasTexture,
   DirectionalLight,
+  Euler,
   Float32BufferAttribute,
   Group,
   HemisphereLight,
@@ -16,6 +17,7 @@ import {
   SRGBColorSpace,
   Texture,
   TextureLoader,
+  Vector3,
   WebGLRenderer,
 } from "three";
 
@@ -32,9 +34,14 @@ const VIEW_DISTANCE_PX = 1800;
 
 const FRONT_YAW = MathUtils.degToRad(27);
 const BACK_YAW = Math.PI - FRONT_YAW;
-const REST_PITCH = MathUtils.degToRad(5);
-const MIN_PITCH = MathUtils.degToRad(-15);
-const MAX_PITCH = MathUtils.degToRad(35);
+const MAX_PITCH = MathUtils.degToRad(20);
+const CAMERA_ELEVATION = MathUtils.degToRad(8);
+
+// High enough that the lowest corner clears the floor at full tilt
+const FLOAT_HEIGHT = 0.75;
+const FLOOR_SIZE = 13;
+const SHADOW_PX = 256;
+const SHADOW_BLUR = 1;
 const RADIANS_PER_PX = 0.01;
 
 export type BookScene = {
@@ -203,27 +210,76 @@ function pageEdgeTexture(direction: "vertical" | "horizontal") {
   });
 }
 
-/** Blurred footprint of the book, built from stacked translucent rectangles */
-function shadowTexture(width: number, depth: number, spread: number) {
-  const scale = 32;
-  const w = Math.round((width + spread * 2) * scale);
-  const h = Math.round((depth + spread * 2) * scale);
-  return canvasTexture(w, h, (ctx) => {
-    const steps = 32;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.017)";
-    for (let i = 0; i < steps; i++) {
-      const inset = (i / steps) * spread * scale;
-      ctx.beginPath();
-      ctx.roundRect(
-        inset,
-        inset,
-        w - inset * 2,
-        h - inset * 2,
-        spread * scale - inset,
-      );
-      ctx.fill();
-    }
-  });
+/** Convex outline of a set of points (Andrew's monotone chain) */
+function convexHull(points: [number, number][]) {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (ordered: [number, number][]) => {
+    const chain: [number, number][] = [];
+    ordered.forEach((p) => {
+      while (chain.length > 1) {
+        const [a, b] = chain.slice(-2);
+        const cross =
+          (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+        if (cross > 0) break;
+        chain.pop();
+      }
+      chain.push(p);
+    });
+    return chain.slice(0, -1);
+  };
+  return [...half(sorted), ...half(sorted.reverse())];
+}
+
+/** The shadow of the book on the floor, lit from directly above */
+function createFloorShadow(depth: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = SHADOW_PX;
+  canvas.height = SHADOW_PX;
+  const ctx = canvas.getContext("2d");
+  const texture = new CanvasTexture(canvas);
+  const scale = SHADOW_PX / FLOOR_SIZE;
+
+  const corners: Vector3[] = [];
+  [-1, 1].forEach((x) =>
+    [-1, 1].forEach((y) =>
+      [-1, 1].forEach((z) =>
+        corners.push(
+          new Vector3(
+            (x * COVER_WIDTH) / 2,
+            (y * COVER_HEIGHT) / 2,
+            (z * depth) / 2,
+          ),
+        ),
+      ),
+    ),
+  );
+  const point = new Vector3();
+
+  const update = (rotation: Euler) => {
+    if (!ctx) return;
+    const outline = convexHull(
+      corners.map((corner) => {
+        point.copy(corner).applyEuler(rotation);
+        return [
+          point.x * scale + SHADOW_PX / 2,
+          point.z * scale + SHADOW_PX / 2,
+        ];
+      }),
+    );
+    ctx.clearRect(0, 0, SHADOW_PX, SHADOW_PX);
+    // Draw the outline out of sight and keep only its blurred canvas shadow,
+    // because Safari lacks reliable support for ctx.filter
+    ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+    ctx.shadowBlur = SHADOW_BLUR * scale;
+    ctx.shadowOffsetX = SHADOW_PX * 2;
+    ctx.beginPath();
+    outline.forEach(([x, y]) => ctx.lineTo(x - SHADOW_PX * 2, y));
+    ctx.closePath();
+    ctx.fill();
+    texture.needsUpdate = true;
+  };
+
+  return { texture, update };
 }
 
 export async function createBookScene(
@@ -271,15 +327,11 @@ export async function createBookScene(
     COVER_HEIGHT - pageInset * 2,
     depth - COVER_THICKNESS * 2 - 0.036,
   );
-  const shadowSpread = 0.9;
-  const shadowGeometry = new PlaneGeometry(
-    COVER_WIDTH + shadowSpread * 2,
-    depth + shadowSpread * 2,
-  );
+  const shadowGeometry = new PlaneGeometry(FLOOR_SIZE, FLOOR_SIZE);
 
   const foreEdge = pageEdgeTexture("vertical");
   const topEdge = pageEdgeTexture("horizontal");
-  const shadowMap = shadowTexture(COVER_WIDTH, depth, shadowSpread);
+  const floorShadow = createFloorShadow(depth);
   [foreEdge, topEdge].forEach((texture) => {
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
   });
@@ -295,7 +347,7 @@ export async function createBookScene(
     roughness: 1,
   });
   const shadowMaterial = new MeshBasicMaterial({
-    map: shadowMap,
+    map: floorShadow.texture,
     transparent: true,
     depthWrite: false,
   });
@@ -311,11 +363,13 @@ export async function createBookScene(
   pages.position.x = (COVER_THICKNESS - pageInset) / 2;
   const shadow = new Mesh(shadowGeometry, shadowMaterial);
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -COVER_HEIGHT / 2 - 0.01;
-  book.add(new Mesh(outside, printed), new Mesh(inside, card), pages, shadow);
+  shadow.position.y = -COVER_HEIGHT / 2 - FLOAT_HEIGHT;
+  book.add(new Mesh(outside, printed), new Mesh(inside, card), pages);
+  // Part of the scene rather than the book, so the floor stays still
+  scene.add(shadow);
 
   let yaw = FRONT_YAW;
-  let pitch = REST_PITCH;
+  let pitch = 0;
   let targetYaw = yaw;
   let targetPitch = pitch;
   let velocity = 0;
@@ -326,13 +380,9 @@ export async function createBookScene(
   let lastTime = 0;
 
   const render = () => {
-    book.rotation.y = yaw;
-    camera.position.set(
-      0,
-      Math.sin(pitch) * distance,
-      Math.cos(pitch) * distance,
-    );
-    camera.lookAt(0, 0, 0);
+    // Euler order XYZ turns the book first, then tilts it towards the reader
+    book.rotation.set(pitch, yaw, 0);
+    floorShadow.update(book.rotation);
     renderer.render(scene, camera);
 
     const nowShowingBack = Math.cos(targetYaw) < 0;
@@ -390,6 +440,12 @@ export async function createBookScene(
         2 * Math.atan((height * inchesPerPx) / 2 / distance),
       );
       camera.aspect = width / height;
+      camera.position.set(
+        0,
+        Math.sin(CAMERA_ELEVATION) * distance,
+        Math.cos(CAMERA_ELEVATION) * distance,
+      );
+      camera.lookAt(0, 0, 0);
       camera.near = distance / 2;
       camera.far = distance * 2;
       camera.updateProjectionMatrix();
@@ -410,7 +466,7 @@ export async function createBookScene(
       targetYaw += dx * RADIANS_PER_PX;
       targetPitch = MathUtils.clamp(
         targetPitch + dy * RADIANS_PER_PX * 0.5,
-        MIN_PITCH,
+        -MAX_PITCH,
         MAX_PITCH,
       );
       velocity = MathUtils.clamp((dx * RADIANS_PER_PX) / dt, -8, 8);
@@ -427,7 +483,7 @@ export async function createBookScene(
       const base = showingBack ? FRONT_YAW : BACK_YAW;
       const turn = Math.PI * 2;
       targetYaw = base + Math.round((yaw - base) / turn) * turn;
-      targetPitch = REST_PITCH;
+      targetPitch = 0;
       if (!animate) {
         yaw = targetYaw;
         pitch = targetPitch;
@@ -443,7 +499,9 @@ export async function createBookScene(
       [outside, inside, pagesGeometry, shadowGeometry].forEach((g) =>
         g.dispose(),
       );
-      [wrap, foreEdge, topEdge, shadowMap].forEach((t) => t.dispose());
+      [wrap, foreEdge, topEdge, floorShadow.texture].forEach((t) =>
+        t.dispose(),
+      );
       [
         printed,
         card,
