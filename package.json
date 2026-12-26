@@ -6,6 +6,7 @@
     "dev": "next",
     "build": "next build",
     "lint": "next lint",
+    "test": "node --test",
     "analyze": "ANALYZE=true next build"
   },
   "license": "MIT",

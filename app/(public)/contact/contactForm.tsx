@@ -13,8 +13,10 @@ import SendAnimation, {
   prefersReducedMotion,
   snapshotLetter,
 } from "./sendAnimation";
+import { contactSubject, submitContactForm } from "./submitContactForm";
 
 const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+const submitError = "Unable to submit the contact form. Please try again.";
 
 declare global {
   interface Window {
@@ -39,9 +41,6 @@ const getRecaptchaToken = (siteKey: string) =>
       grecaptcha.execute(siteKey, { action: "contact" }).then(resolve, reject);
     });
   });
-
-const subject = (formState: { name: string }) =>
-  `New submission from ${formState.name}`;
 
 export default function ContactForm({
   content,
@@ -75,24 +74,17 @@ export default function ContactForm({
 
     try {
       // Formspree verifies this token using the secret key set on the form
-      const token = recaptchaSiteKey
-        ? await getRecaptchaToken(recaptchaSiteKey)
-        : undefined;
-
-      const response = await fetch(form.action, {
-        method: form.method,
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...formState,
-          subject: subject(formState),
-          "g-recaptcha-response": token,
-        }),
-      });
-      if (!response.ok) {
-        throw new Error(`Form submission failed: ${response.status}`);
+      const result = await submitContactForm(
+        form.action,
+        formState,
+        async () =>
+          recaptchaSiteKey ? getRecaptchaToken(recaptchaSiteKey) : undefined,
+      );
+      if (result === "spam") {
+        // Not a contact_form_failed: no real visitor was turned away
+        posthog.capture("contact_form_spam_blocked");
+        setError(submitError);
+        return;
       }
       if (letterRef.current && !prefersReducedMotion()) {
         setSentLetter(snapshotLetter(letterRef.current));
@@ -112,7 +104,7 @@ export default function ContactForm({
       posthog.logger.error("contact form submission failed", {
         error_message: error instanceof Error ? error.message : "unknown",
       });
-      setError("Unable to submit the contact form. Please try again.");
+      setError(submitError);
     } finally {
       setSubmitting(false);
     }
@@ -148,13 +140,14 @@ export default function ContactForm({
                 <input
                   name="subject"
                   type="hidden"
-                  value={subject(formState)}
+                  value={contactSubject(formState)}
                 />
                 <p className="dn">
                   <label>
                     Don&apos;t fill this out if you&apos;re human:{" "}
                     <input
                       name="_gotcha"
+                      autoComplete="off"
                       value={formState["_gotcha"]}
                       onChange={handleChange}
                       disabled={submitting}
