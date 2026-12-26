@@ -19,11 +19,6 @@ import { author, domain } from "@/lib/siteConfig";
 
 import styles from "./book.module.css";
 
-const stickyStyle = {
-  position: "sticky",
-  top: "calc(min(10rem, 20vh))",
-} as const;
-
 type BookPageParams = Promise<{ slug: string }>;
 
 export default async function BookPage({ params }: { params: BookPageParams }) {
@@ -63,22 +58,22 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
       </header>
 
       <div className={styles.image}>
-        {wrapImage ? (
-          <Book3d
-            title={`Cover for ${title}`}
-            image={image}
-            spineImage={spineImage}
-            wrapImage={wrapImage}
-            style={stickyStyle}
-          />
-        ) : (
-          <BookCover
-            title={`Cover for ${title}`}
-            image={image}
-            spineImage={spineImage}
-            style={stickyStyle}
-          />
-        )}
+        <div className={styles.sticky}>
+          {wrapImage ? (
+            <Book3d
+              title={`Cover for ${title}`}
+              image={image}
+              spineImage={spineImage}
+              wrapImage={wrapImage}
+            />
+          ) : (
+            <BookCover
+              title={`Cover for ${title}`}
+              image={image}
+              spineImage={spineImage}
+            />
+          )}
+        </div>
       </div>
 
       {bookData.content && (

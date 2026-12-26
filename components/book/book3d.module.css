@@ -3,7 +3,7 @@
 }
 
 /* Keeps the shadow off the text while the page is a single column. In the grid
-   layout, extra height here would stop the book short of the retailers */
+   layout, extra height here would put the book off center on the retailers */
 @media screen and (max-width: 49.99em) {
   .book {
     margin-bottom: 4.5rem;

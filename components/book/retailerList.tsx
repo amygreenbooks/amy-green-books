@@ -7,9 +7,13 @@ import type { Retailer } from "@/lib/content";
 import styles from "./retailerList.module.css";
 
 export default function RetailerList({ retailers }: { retailers: Retailer[] }) {
+  const sorted = [...retailers].sort((a, b) =>
+    a.name.localeCompare(b.name, "en"),
+  );
+
   return (
     <ul className={styles.list}>
-      {retailers.map(({ name, link }) => (
+      {sorted.map(({ name, link }) => (
         <li key={link} className={styles.item}>
           <a
             className={styles.link}

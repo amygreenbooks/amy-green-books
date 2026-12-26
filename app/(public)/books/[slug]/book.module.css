@@ -1,6 +1,8 @@
 .book {
   margin-top: var(--spacing-large);
-  grid-template-rows: repeat(3, auto) 3rem repeat(3, auto);
+  /* The retailers span the two 1fr rows. Those are always equal, so the cover,
+     which ends at the line between them, can be centered on the retailers */
+  grid-template-rows: auto auto 1fr 1fr 3rem repeat(3, auto);
   grid-column-gap: 0px;
   grid-row-gap: 0px;
   /* The 3D book's canvas is wider than a phone. Not "hidden", which would stop
@@ -33,7 +35,7 @@
 }
 
 .purchase {
-  grid-area: 3 / 1 / 4 / 8;
+  grid-area: 3 / 1 / 5 / 8;
   padding-left: var(--spacing-medium);
   padding-right: var(--spacing-medium);
 }
@@ -43,22 +45,22 @@
 }
 
 .endorsements {
-  grid-area: 5 / 2 / 6 / 7;
+  grid-area: 6 / 2 / 7 / 7;
 }
 
 .bookNavigation {
-  grid-area: 6 / 3 / 7 / 6;
+  grid-area: 7 / 3 / 8 / 6;
   padding-left: var(--spacing-medium);
   padding-right: var(--spacing-medium);
   margin-bottom: var(--spacing-extra-large);
 }
 
 .history {
-  grid-area: 7 / 1 / 8 / 8;
+  grid-area: 8 / 1 / 9 / 8;
 }
 
 .goodReads {
-  grid-area: 8 / 1 / 9 / 8;
+  grid-area: 9 / 1 / 10 / 8;
   padding-left: var(--spacing-medium);
   padding-right: var(--spacing-medium);
 }
@@ -67,6 +69,22 @@
   .book {
     display: grid;
     grid-template-columns: 1fr 1rem 14rem 1rem 23rem 1rem 1fr;
+  }
+  .image {
+    /* Half the difference between the retailers' bottom margin (mb5) and top
+       margin (mt4), so this ends at the middle of the colored band */
+    margin-bottom: calc(
+      (var(--spacing-extra-large) - var(--spacing-large)) / 2
+    );
+  }
+  .sticky {
+    display: flow-root;
+    position: sticky;
+    top: min(10rem, 20vh);
+    /* Minus half the book's height, so its middle, not its bottom, stops at the
+       end of .image. Covers are 324 x 500, at most 500px tall, beside a 1.65rem
+       spine and with 0.5rem above and below */
+    margin-bottom: calc(-0.5rem - min(250px, (100% - 1.65rem) * 500 / 324 / 2));
   }
   .purchase {
     display: grid;
