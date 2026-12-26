@@ -18,7 +18,7 @@ retailers:
   - image: BAM
     link: >-
       https://www.booksamillion.com/p/Foxhole-Victory-Tour/Amy-Lynn-Green/9780764239571
-    name: BAM
+    name: Books-A-Million
   - image: BarnesAndNoble
     link: >-
       https://www.barnesandnoble.com/w/the-foxhole-victory-tour-amy-lynn-green/1143717360
@@ -26,10 +26,10 @@ retailers:
   - image: ChristianBook
     link: >-
       https://www.christianbook.com/the-foxhole-victory-tour-softcover/amy-green/9780764239571/pd/239575
-    name: Christian Book
+    name: Christianbook
   - image: IndieBound
     link: https://bookshop.org/p/books/the-foxhole-victory-tour-amy-lynn-green/20204050
-    name: Indie Bound
+    name: Bookshop.org
 endorsements: []
 ---
 

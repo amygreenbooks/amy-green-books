@@ -17,16 +17,16 @@ retailers:
     name: Baker Book House
   - image: BAM
     link: https://www.booksamillion.com/p/Codebreakers-Daughter/Amy-Lynn-Green/9780764242991
-    name: BAM
+    name: Books-A-Million
   - image: BarnesAndNoble
     link: https://www.barnesandnoble.com/w/the-codebreakers-daughter-amy-lynn-green/1146440630
     name: Barnes & Noble
   - image: ChristianBook
     link: https://www.christianbook.com/the-codebreakers-daughter/9780764242991/pd/242992
-    name: Christian Book
+    name: Christianbook
   - image: IndieBound
     link: https://bookshop.org/p/books/the-codebreaker-s-daughter-amy-lynn-green/21969192
-    name: Indie Bound
+    name: Bookshop.org
 ---
 
 Dinah Kendall’s role in the US capital for the Office of Strategic Services is far from the thrilling espionage career she dreamed of. Instead of covert missions, she crafts rumors aimed at undermining Axis morale while trying to live up to the expectations of her demanding mother, Lillian. Yet, as Dinah navigates her duties, she uncovers a startling revelation: Lillian was once a codebreaker during the Great War alongside some of the nation’s most brilliant minds. The deeper Dinah dives into her mother’s journal, the more the secrets of the past come to light—including the heavy cost of high-stakes codebreaking.

@@ -17,14 +17,12 @@ const Book3d = ({
   image,
   spineImage,
   wrapImage,
-  style,
 }: {
   title: string;
   image: string;
   spineImage?: string;
   /** Back, spine and front in one image, cropped to the trim marks */
   wrapImage: string;
-  style?: React.CSSProperties;
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -89,7 +87,7 @@ const Book3d = ({
   };
 
   return (
-    <div className={cn(styles.book, { [styles.ready]: ready })} style={style}>
+    <div className={cn(styles.book, { [styles.ready]: ready })}>
       <div
         ref={stageRef}
         className={styles.stage}

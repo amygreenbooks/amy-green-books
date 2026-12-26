@@ -6,7 +6,7 @@ import BookNavigation from "@/components/book/bookNavigation";
 import Endorsements from "@/components/book/endorsements";
 // import GoodReads from "@/components/book/goodReads";
 import HistoryLink from "@/components/book/historyLink";
-import RetailerComp from "@/components/book/retailer";
+import RetailerList from "@/components/book/retailerList";
 import DateComponent from "@/components/date";
 import {
   BookType,
@@ -18,11 +18,6 @@ import {
 import { author, domain } from "@/lib/siteConfig";
 
 import styles from "./book.module.css";
-
-const stickyStyle = {
-  position: "sticky",
-  top: "calc(min(10rem, 20vh))",
-} as const;
 
 type BookPageParams = Promise<{ slug: string }>;
 
@@ -63,22 +58,22 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
       </header>
 
       <div className={styles.image}>
-        {wrapImage ? (
-          <Book3d
-            title={`Cover for ${title}`}
-            image={image}
-            spineImage={spineImage}
-            wrapImage={wrapImage}
-            style={stickyStyle}
-          />
-        ) : (
-          <BookCover
-            title={`Cover for ${title}`}
-            image={image}
-            spineImage={spineImage}
-            style={stickyStyle}
-          />
-        )}
+        <div className={styles.sticky}>
+          {wrapImage ? (
+            <Book3d
+              title={`Cover for ${title}`}
+              image={image}
+              spineImage={spineImage}
+              wrapImage={wrapImage}
+            />
+          ) : (
+            <BookCover
+              title={`Cover for ${title}`}
+              image={image}
+              spineImage={spineImage}
+            />
+          )}
+        </div>
       </div>
 
       {bookData.content && (
@@ -96,14 +91,10 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
         >
           <div className={styles.purchaseContainer}>
             <h2 className="f3 b lh-title serif mb2">
-              {isReleased ? "Purchase today at:" : "Pre-order now at:"}
+              {isReleased ? "Purchase today at" : "Pre-order now at"}
             </h2>
 
-            <div className="flex flex-wrap mhn2 justify-center">
-              {retailers.map((retailer, i) => (
-                <RetailerComp key={`retailer-${i}`} {...retailer} />
-              ))}
-            </div>
+            <RetailerList retailers={retailers} />
           </div>
         </section>
       )}

@@ -23,7 +23,7 @@ retailers:
   - image: BAM
     link: >-
       https://www.booksamillion.com/p/Things-We-Didnt-Say/Amy-Lynn-Green/9780764237164
-    name: BAM
+    name: Books-A-Million
   - image: BarnesAndNoble
     link: >-
       https://www.barnesandnoble.com/w/things-we-didnt-say-amy-lynn-green/1136472139
@@ -31,10 +31,10 @@ retailers:
   - image: ChristianBook
     link: >-
       https://www.christianbook.com/things-we-didnt-say/amy-green/9780764237164/pd/237164
-    name: Christian Book
+    name: Christianbook
   - image: IndieBound
     link: "https://www.indiebound.org/book/9780764237164"
-    name: Indie Bound
+    name: Bookshop.org
 endorsements:
   - author: Lynn Austin
     authorDesc: "author of *If I Were You*"
