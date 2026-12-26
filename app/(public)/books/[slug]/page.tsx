@@ -6,7 +6,7 @@ import BookNavigation from "@/components/book/bookNavigation";
 import Endorsements from "@/components/book/endorsements";
 // import GoodReads from "@/components/book/goodReads";
 import HistoryLink from "@/components/book/historyLink";
-import RetailerComp from "@/components/book/retailer";
+import RetailerList from "@/components/book/retailerList";
 import DateComponent from "@/components/date";
 import {
   BookType,
@@ -96,14 +96,10 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
         >
           <div className={styles.purchaseContainer}>
             <h2 className="f3 b lh-title serif mb2">
-              {isReleased ? "Purchase today at:" : "Pre-order now at:"}
+              {isReleased ? "Purchase today at" : "Pre-order now at"}
             </h2>
 
-            <div className="flex flex-wrap mhn2 justify-center">
-              {retailers.map((retailer, i) => (
-                <RetailerComp key={`retailer-${i}`} {...retailer} />
-              ))}
-            </div>
+            <RetailerList retailers={retailers} />
           </div>
         </section>
       )}

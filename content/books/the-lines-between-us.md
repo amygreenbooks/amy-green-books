@@ -21,7 +21,7 @@ retailers:
   - image: BAM
     link: >-
       https://www.booksamillion.com/p/Lines-Between-Us/Amy-Lynn-Green/9780764237171?id=8146067149628
-    name: BAM
+    name: Books-A-Million
   - image: BarnesAndNoble
     link: >-
       https://www.barnesandnoble.com/w/the-lines-between-us-amy-lynn-green/1138791237
@@ -29,10 +29,10 @@ retailers:
   - image: ChristianBook
     link: >-
       https://www.christianbook.com/the-lines-between-us/amy-green/9780764237171/pd/237177
-    name: Christian Book
+    name: Christianbook
   - image: IndieBound
     link: https://www.indiebound.org/book/9780764237171
-    name: Indie Bound
+    name: Bookshop.org
 endorsements: []
 ---
 

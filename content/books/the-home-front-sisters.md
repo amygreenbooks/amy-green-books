@@ -17,16 +17,16 @@ retailers:
     name: Baker Book House
   - image: BAM
     link: https://www.booksamillion.com/p/Home-Front-Sisters/Amy-Lynn-Green/9780764243004
-    name: BAM
+    name: Books-A-Million
   - image: BarnesAndNoble
     link: https://www.barnesandnoble.com/w/the-home-front-sisters-amy-lynn-green/1149555785
     name: Barnes & Noble
   - image: ChristianBook
     link: https://www.christianbook.com/front-sisters-world-novel-little-women/9780764243004/pd/4243004
-    name: Christian Book
+    name: Christianbook
   - image: IndieBound
     link: "https://bookshop.org/p/books/the-home-front-sisters-a-world-war-ii-novel-of-little-women-amy-lynn-green/2b65e4ce1a43ef9e"
-    name: Indie Bound
+    name: Bookshop.org
 endorsements:
 ---
 

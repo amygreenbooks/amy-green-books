@@ -1,0 +1,51 @@
+/* The lines and arrows are translucent black, not the site's green, so they sit
+   well on every book's paperTint */
+.list {
+  --line: hsl(0deg 0% 9% / 30%);
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.35rem 0.5rem 0;
+  font-family: var(--serif-font-family);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.arrow {
+  flex: none;
+  width: 1.5rem;
+  height: 0.75rem;
+  opacity: 0.6;
+  transition: var(--hover-transition);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  opacity: 1;
+  transform: translateX(0.35rem);
+}
+
+@media (prefers-reduced-motion) {
+  .arrow {
+    transition: none;
+  }
+}
