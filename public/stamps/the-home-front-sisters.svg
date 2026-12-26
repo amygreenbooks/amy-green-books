@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 310" fill="none" stroke="#171717" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(-4 130 155)">
+    <!-- Perforated edge and frame -->
+    <path d="M10 10l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l4 0a6 6 0 0 0 12 0l4 0l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l0 4a6 6 0 0 0 0 12l0 4l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l-4 0a6 6 0 0 0 -12 0l-4 0l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4l0 -4a6 6 0 0 0 0 -12l0 -4z"/>
+    <path d="M28 28h184v244H28z"/>
+    <!-- Drawing -->
+    <g transform="translate(35 48) scale(.85)" stroke-width="1.76">
+      <path d="M48 92 Q48 130 92 182"/>
+      <circle cx="48" cy="66" r="8.3"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(0 48 66)"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(60 48 66)"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(120 48 66)"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(180 48 66)"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(240 48 66)"/>
+      <ellipse cx="48" cy="48.3" rx="6.8" ry="9.4" transform="rotate(300 48 66)"/>
+      <path d="M84 66 Q84 130 97 182"/>
+      <circle cx="84" cy="38" r="9"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(0 84 38)"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(60 84 38)"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(120 84 38)"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(180 84 38)"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(240 84 38)"/>
+      <ellipse cx="84" cy="19" rx="7.3" ry="10.1" transform="rotate(300 84 38)"/>
+      <path d="M124 76 Q124 130 103 182"/>
+      <circle cx="124" cy="50" r="8.3"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(0 124 50)"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(60 124 50)"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(120 124 50)"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(180 124 50)"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(240 124 50)"/>
+      <ellipse cx="124" cy="32.3" rx="6.8" ry="9.4" transform="rotate(300 124 50)"/>
+      <path d="M157 104 Q157 130 108 182"/>
+      <circle cx="157" cy="80" r="7.7"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(0 157 80)"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(60 157 80)"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(120 157 80)"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(180 157 80)"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(240 157 80)"/>
+      <ellipse cx="157" cy="63.7" rx="6.2" ry="8.6" transform="rotate(300 157 80)"/>
+      <path d="M84 158q16 8 32 0M85 163q15 8 30 0"/>
+    </g>
+    <!-- 3¢ -->
+    <path d="M42 243q3-5 8-5 7 0 7 6 0 5-7 5 8 0 8 6 0 6-8 6-6 0-9-5M75 247q-9-3-9 5t9 5M71 242v20" stroke-width="2"/>
+    <path d="M88 247h112M88 257h84"/>
+  </g>
+  <!-- Postmark -->
+  <circle cx="196" cy="62" r="38"/>
+  <circle cx="196" cy="62" r="27"/>
+</svg>

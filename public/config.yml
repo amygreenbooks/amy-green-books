@@ -56,6 +56,13 @@ collections: # A list of collections the CMS should be able to edit
           required: false,
           hint: "Back, spine and front in one image cropped to the trim marks, saved in public/book-wraps. Turns on the 3D book.",
         }
+      - {
+          label: "Stamp Path",
+          name: "stampImage",
+          widget: "string",
+          required: false,
+          hint: "Line drawing beside the retailers, saved in public/stamps, such as /stamps/my-book.svg. A generic stamp is used if this is empty.",
+        }
       - { label: "Body", name: "body", widget: "markdown" }
       - label: Retailers
         name: retailers

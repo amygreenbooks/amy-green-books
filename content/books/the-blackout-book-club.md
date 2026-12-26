@@ -11,6 +11,7 @@ description:
   on each other is worth the cost.
 image: /blackout-book-club
 spineImage: /blackout-book-club-spine
+stampImage: /stamps/the-blackout-book-club.svg
 paperTint: rgb(59 156 157 / 53%)
 retailers:
   - image: Amazon

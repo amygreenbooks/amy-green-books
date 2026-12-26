@@ -33,6 +33,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
     image,
     spineImage,
     wrapImage,
+    stampImage = "/stamps/default.svg",
     retailers,
     endorsements,
     paperTint,
@@ -89,6 +90,15 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
             backgroundColor: paperTint,
           }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={stampImage}
+            alt=""
+            width={260}
+            height={310}
+            loading="lazy"
+            className={styles.stamp}
+          />
           <div className={styles.purchaseContainer}>
             <h2 className="f3 b lh-title serif mb2">
               {isReleased ? "Purchase today at" : "Pre-order now at"}

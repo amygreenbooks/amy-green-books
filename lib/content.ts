@@ -116,6 +116,8 @@ export type BookType = {
   spineImage?: string;
   /** Path in /public to the back, spine and front as one image, cropped to trim */
   wrapImage?: string;
+  /** Path in /public to the line drawing that the cover slides over */
+  stampImage?: string;
   retailers: Retailer[];
   endorsements: Endorsement[];
   paperTint?: string;
