@@ -1,3 +1,8 @@
+/* Trims the stamps at the edges of the colored band */
+.band {
+  overflow: clip;
+}
+
 .article {
   width: 100%;
 }
@@ -16,4 +21,33 @@
 .img-side {
   max-width: 18rem;
   margin: 0 auto var(--spacing-medium);
+  position: relative;
+  /* Keeps the stamp's z-index within the band */
+  z-index: 0;
+}
+
+.stamp {
+  display: none;
+}
+
+/* Narrower screens only have room beside the cover for a sliver of the stamp */
+@media screen and (min-width: 70em) {
+  /* Sticks out from behind the outer side of the cover */
+  .stamp {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 12%;
+    right: 58%;
+    width: 95%;
+    height: auto;
+    max-width: none;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .flipped .stamp {
+    right: auto;
+    left: 58%;
+  }
 }

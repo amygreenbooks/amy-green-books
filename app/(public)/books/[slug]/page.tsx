@@ -7,6 +7,7 @@ import Endorsements from "@/components/book/endorsements";
 // import GoodReads from "@/components/book/goodReads";
 import HistoryLink from "@/components/book/historyLink";
 import RetailerList from "@/components/book/retailerList";
+import Stamp from "@/components/book/stamp";
 import DateComponent from "@/components/date";
 import {
   BookType,
@@ -33,7 +34,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
     image,
     spineImage,
     wrapImage,
-    stampImage = "/stamps/default.svg",
+    stampImage,
     retailers,
     endorsements,
     paperTint,
@@ -90,15 +91,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
             backgroundColor: paperTint,
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={stampImage}
-            alt=""
-            width={260}
-            height={310}
-            loading="lazy"
-            className={styles.stamp}
-          />
+          <Stamp src={stampImage} className={styles.stamp} />
           <div className={styles.purchaseContainer}>
             <h2 className="f3 b lh-title serif mb2">
               {isReleased ? "Purchase today at" : "Pre-order now at"}
