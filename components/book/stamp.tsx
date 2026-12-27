@@ -1,3 +1,7 @@
+import cn from "classnames";
+
+import styles from "./stamp.module.css";
+
 /** A line-drawn stamp from /public/stamps, purely decorative */
 export default function Stamp({
   src = "/stamps/default.svg",
@@ -14,7 +18,7 @@ export default function Stamp({
       width={260}
       height={310}
       loading="lazy"
-      className={className}
+      className={cn(styles.stamp, className)}
     />
   );
 }
