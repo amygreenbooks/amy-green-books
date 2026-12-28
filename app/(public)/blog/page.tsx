@@ -13,7 +13,7 @@ export default async function BlogPage() {
     <>
       <PageLayout title={title} description={description}>
         {posts.map((post) => (
-          <BlogSummary key={post.slug} post={post} />
+          <BlogSummary key={post.link} post={post} />
         ))}
       </PageLayout>
       <SubscribeLink blogTitle={title} href={link} />
