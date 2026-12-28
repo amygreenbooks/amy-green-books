@@ -38,10 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${domain}/history`,
       lastModified: new Date(),
     },
-    {
-      url: `${domain}/blog`,
-      lastModified: new Date(),
-    },
     ...books,
     ...pages,
     ...historyPages,

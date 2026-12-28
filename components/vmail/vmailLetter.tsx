@@ -1,4 +1,5 @@
 import DateCmp from "@/components/date";
+import SubstackLink from "@/components/substackLink";
 import { author } from "@/lib/siteConfig";
 import { BlogPost, resizeImage } from "@/lib/substack";
 
@@ -23,14 +24,14 @@ export default function VMailLetter({ post }: { post: BlogPost }) {
       <div className={styles.body}>
         <h3 className={styles.title}>
           {/* Stretched over the whole letter in CSS */}
-          <a
+          <SubstackLink
             href={post.link}
-            target="_blank"
-            rel="noreferrer"
+            location="homepage_card"
+            postTitle={post.title}
             className={styles.link}
           >
             {post.title}
-          </a>
+          </SubstackLink>
         </h3>
         <div className={styles.text}>
           {post.image && (
@@ -45,10 +46,14 @@ export default function VMailLetter({ post }: { post: BlogPost }) {
         </div>
         <div className={styles.footer} aria-hidden="true">
           <span className={styles.more}>Keep reading →</span>
-          {/* The Morse code V from the real forms */}
-          <span className={styles.logo}>
-            V<span className={styles.morse}>···–</span>MAIL
-          </span>
+          {/* Drawn from the real forms, with a Morse code V */}
+          <img
+            src="/media/v-mail-logo.svg"
+            alt=""
+            width={108}
+            height={22}
+            className={styles.logo}
+          />
         </div>
       </div>
     </article>

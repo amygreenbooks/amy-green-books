@@ -1,7 +1,7 @@
 import cn from "classnames";
 import { Courier_Prime } from "next/font/google";
-import Link from "next/link";
 
+import SubstackLink from "@/components/substackLink";
 import { getBlog } from "@/lib/substack";
 
 import VMailLetter from "./vmailLetter";
@@ -16,7 +16,7 @@ const courierPrime = Courier_Prime({
 
 /** The latest Substack posts, drawn as 1940s V-mail forms */
 export default async function VMailSection() {
-  const { title, posts } = await getBlog();
+  const { title, link, posts } = await getBlog();
 
   return (
     <section className={cn(courierPrime.variable, styles.section)}>
@@ -37,9 +37,13 @@ export default async function VMailSection() {
       </div>
 
       <p className="tc center mt4 mb0">
-        <Link href="/blog" className="btn raise dib">
+        <SubstackLink
+          href={link}
+          location="homepage_button"
+          className="btn bg-transparent raise dib"
+        >
           Open the mail bag →
-        </Link>
+        </SubstackLink>
       </p>
     </section>
   );

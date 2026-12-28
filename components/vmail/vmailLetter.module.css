@@ -19,6 +19,16 @@
     0 1px 3px rgb(0 0 0 / 20%),
     0 8px 18px rgb(0 0 0 / 12%);
   transition: var(--hover-transition);
+  rotate: -1deg;
+}
+
+/* Uneven tilts, as if the letters were dropped on a desk */
+.letter:nth-child(3n + 2) {
+  rotate: 0.75deg;
+}
+
+.letter:nth-child(3n) {
+  rotate: -0.5deg;
 }
 
 .letter:hover {
@@ -89,10 +99,12 @@
   content: "";
   position: absolute;
   inset: 0;
+  /* Above .text and .photo, whose mask and filter would otherwise cover it */
+  z-index: 1;
 }
 
 .letter:hover .link {
-  color: var(--primary);
+  color: #c33c40;
 }
 
 .text {
@@ -133,15 +145,11 @@
   font-weight: 700;
 }
 
-.logo {
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.morse {
-  color: #c33c40;
+/* Outweighs the site-wide rounded corners on images */
+.footer .logo {
+  width: auto;
+  height: 1.1rem;
+  border-radius: 0;
 }
 
 /* Where the letters sit side by side */

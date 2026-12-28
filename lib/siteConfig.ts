@@ -38,7 +38,6 @@ export const mainMenu = (
   menuItem("Meet Amy", "/about"),
   menuItem("Contact", "/contact"),
   menuItem("History", "/history"),
-  menuItem("Blog", "/blog"),
 ];
 
 export const socialLinks = {

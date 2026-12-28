@@ -6,7 +6,6 @@ const feedUrl = "https://amygreenbooks.substack.com/feed";
 
 export type BlogPost = {
   title: string;
-  description: string;
   /** ISO 8601 */
   date: string;
   /** The post on Substack */
@@ -18,7 +17,6 @@ export type BlogPost = {
 
 export type Blog = {
   title: string;
-  description: string;
   link: string;
   /** Newest first */
   posts: BlogPost[];
@@ -26,7 +24,6 @@ export type Blog = {
 
 type FeedItem = {
   title: string;
-  description?: string;
   link: string;
   pubDate: string;
   enclosure?: { url?: string; type?: string };
@@ -86,7 +83,6 @@ export function parseFeed(xml: string): Blog {
 
   const posts = (channel.item as FeedItem[]).map((item) => ({
     title: item.title,
-    description: item.description ?? "",
     date: new Date(item.pubDate).toISOString(),
     link: item.link,
     image: item.enclosure?.type?.startsWith("image/")
@@ -97,7 +93,6 @@ export function parseFeed(xml: string): Blog {
 
   return {
     title: channel.title,
-    description: channel.description ?? "",
     link: channel.link,
     posts: posts.sort((a, b) => b.date.localeCompare(a.date)),
   };

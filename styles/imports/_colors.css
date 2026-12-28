@@ -44,6 +44,10 @@
   background-color: var(--highlight);
 }
 
+.bg-transparent {
+  background-color: transparent;
+}
+
 .bg-white {
   background-color: var(--white);
 }
