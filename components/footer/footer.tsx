@@ -49,6 +49,11 @@ export default function Footer({ mainMenu }: FooterProps) {
               name="Instagram"
               svg="icons-instagram"
             />
+            <SocialIcon
+              link={socialLinks.substack}
+              name="Substack"
+              svg="icons-substack"
+            />
           </ul>
         </div>
       </footer>
