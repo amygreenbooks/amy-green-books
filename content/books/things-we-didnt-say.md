@@ -12,6 +12,7 @@ description: >-
 image: /things-we-didnt-say
 spineImage: /things-we-didnt-say-spine
 wrapImage: /book-wraps/things-we-didnt-say.webp
+stampImage: /stamps/things-we-didnt-say.svg
 paperTint: rgb(210 34 42 / 32%)
 retailers:
   - image: Amazon

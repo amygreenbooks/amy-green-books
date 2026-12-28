@@ -7,6 +7,7 @@ description: >-
   Lillian once cracked ciphers during WWI—now, her daughter, Dinah, creates Allied rumors and propaganda for the WWII OSS. Though Lillian is hesitant to return to wartime work, she is drawn to Washington, DC, by an old friend. As a web of intrigue grows ever wider, mother and daughter must confront secrets in DC before the impending D-Day is compromised.
 image: /codebreakers-daughter-v2
 spineImage: /codebreakers-daughter-spine
+stampImage: /stamps/the-codebreakers-daughter.svg
 paperTint: rgb(181 126 106 / 29%)
 retailers:
   - image: Amazon

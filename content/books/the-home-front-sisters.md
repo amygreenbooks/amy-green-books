@@ -7,6 +7,7 @@ description: |
   World War II pulls the Alcott sisters in different directions. Joan is restless for adventure and finds herself driving a trolley through Philadelphia’s streets, while Amelia serves with the Navy in Florida alongside Lawrence Whitman, the boy next door. Will faith, courage, and sisterhood bonds be enough to see them through to the end of the war?
 image: /home-front-sisters
 spineImage: /home-front-sisters-spine
+stampImage: /stamps/the-home-front-sisters.svg
 paperTint: rgb(136 184 170 / 53%)
 retailers:
   - image: Amazon

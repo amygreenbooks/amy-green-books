@@ -44,6 +44,11 @@
   grid-area: 1 / 5 / 2 / 6;
 }
 
+/* Only shown beside the retailers, where the cover slides down over it */
+.stamp {
+  display: none;
+}
+
 .endorsements {
   grid-area: 6 / 2 / 7 / 7;
 }
@@ -81,6 +86,8 @@
     display: flow-root;
     position: sticky;
     top: min(10rem, 20vh);
+    /* Above the stamp */
+    z-index: 1;
     /* Minus half the book's height, so its middle, not its bottom, stops at the
        end of .image. Covers are 324 x 500, at most 500px tall, beside a 1.65rem
        spine and with 0.5rem above and below */
@@ -89,6 +96,16 @@
   .purchase {
     display: grid;
     grid-template-columns: subgrid;
+  }
+  /* Small enough to be hidden by the cover, which is turned slightly and so
+     looks narrower than its column */
+  .stamp {
+    display: block;
+    grid-area: 1 / 2 / 2 / 4;
+    place-self: center;
+    width: 58%;
+    height: auto;
+    opacity: 0.4;
   }
 
   .purchase,

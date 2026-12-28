@@ -10,6 +10,7 @@ description: After Pearl Harbor, sweethearts Gordon Hooper and Dorie Armitage
   truth they uncover may lead to an impossible—and dangerous—choice.
 image: /the-lines-between-us
 spineImage: /the-lines-between-us-spine
+stampImage: /stamps/the-lines-between-us.svg
 paperTint: rgb(231 178 84 / 47%)
 retailers:
   - image: Amazon

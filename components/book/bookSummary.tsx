@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import BookCover from "./bookCover";
 import styles from "./bookSummary.module.css";
+import Stamp from "./stamp";
 import { BookType, MarkdownResult } from "../../lib/content";
 import DateCmp from "../date";
 
@@ -15,6 +16,7 @@ export default function BookSummary({
       title,
       image,
       spineImage,
+      stampImage,
       description,
       paperTint,
     },
@@ -36,7 +38,7 @@ export default function BookSummary({
 
   return (
     <div
-      className=""
+      className={styles.band}
       style={{
         backgroundColor: paperTint,
       }}
@@ -49,8 +51,10 @@ export default function BookSummary({
             href={`/books/${id}`}
             className={cn(`${styles.side} ${styles["img-side"]}`, {
               "order-last-ns": flipped,
+              [styles.flipped]: flipped,
             })}
           >
+            <Stamp src={stampImage} className={styles.stamp} />
             <BookCover
               title={title}
               image={image}
