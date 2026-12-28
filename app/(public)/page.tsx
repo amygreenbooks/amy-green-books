@@ -4,6 +4,7 @@ import BookSummary from "@/components/book/bookSummary";
 import CldImage from "@/components/CldImage";
 import Markdown from "@/components/markdown";
 import NewsletterSection from "@/components/newsletter/newsletterSection";
+import VMailSection from "@/components/vmail/vmailSection";
 import { getContentData, getBooks } from "@/lib/content";
 
 type HomeContent = {
@@ -52,6 +53,8 @@ export default async function Page() {
           <BookSummary book={books[0]} priority />
         </section>
       )}
+
+      <VMailSection />
 
       <NewsletterSection id="2157311" />
 

@@ -12,6 +12,8 @@ export type BlogPost = {
   /** The post on Substack */
   link: string;
   image?: string;
+  /** The opening lines as plain text */
+  excerpt: string;
 };
 
 export type Blog = {
@@ -28,7 +30,46 @@ type FeedItem = {
   link: string;
   pubDate: string;
   enclosure?: { url?: string; type?: string };
+  "content:encoded"?: string;
 };
+
+const entities: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+};
+
+const decodeEntities = (text: string) =>
+  text.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (match, hex, dec, name) => {
+    if (name) return entities[name] ?? match;
+    return String.fromCodePoint(hex ? parseInt(hex, 16) : Number(dec));
+  });
+
+/**
+ * The start of a post as plain text, cut at a word. Substack puts classes on
+ * the paragraphs in its buttons and subscribe forms, so only bare ones count.
+ */
+export function getExcerpt(html: string, maxLength = 300): string {
+  const text = decodeEntities(
+    [...html.matchAll(/<p>(.*?)<\/p>/gs)]
+      .map(([, paragraph]) => paragraph.replace(/<[^>]+>/g, ""))
+      .join(" "),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength + 1).replace(/\s+\S*$/, "")}…`;
+}
+
+/** Asks Substack's image CDN for a smaller copy. Other URLs are left alone. */
+export const resizeImage = (url: string, width: number) =>
+  url.replace(
+    /^(https:\/\/substackcdn\.com\/image\/fetch\/\$s_![^!/]+!,)(?!w_)/,
+    (prefix) => `${prefix}w_${width},c_limit,`,
+  );
 
 export function parseFeed(xml: string): Blog {
   const channel = new XMLParser({
@@ -51,6 +92,7 @@ export function parseFeed(xml: string): Blog {
     image: item.enclosure?.type?.startsWith("image/")
       ? item.enclosure.url
       : undefined,
+    excerpt: getExcerpt(item["content:encoded"] ?? ""),
   }));
 
   return {
