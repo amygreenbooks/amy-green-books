@@ -38,6 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${domain}/history`,
       lastModified: new Date(),
     },
+    // Posts are left out because their canonical URLs are on Substack
+    {
+      url: `${domain}/blog`,
+      lastModified: new Date(),
+    },
     ...books,
     ...pages,
     ...historyPages,
