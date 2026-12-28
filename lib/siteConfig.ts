@@ -43,6 +43,7 @@ export const mainMenu = (
 export const socialLinks = {
   facebook: "https://www.facebook.com/amygreenbooks/",
   instagram: "https://www.instagram.com/amygreenbooks/",
+  substack: "https://amygreenbooks.substack.com",
 };
 
 export const domain = "https://amygreenbooks.com";
