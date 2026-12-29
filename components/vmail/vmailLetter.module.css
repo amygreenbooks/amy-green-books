@@ -104,7 +104,7 @@
 }
 
 .letter:hover .link {
-  color: #c33c40;
+  color: var(--primary);
 }
 
 .text {
@@ -150,6 +150,7 @@
   width: auto;
   height: 1.1rem;
   border-radius: 0;
+  color: var(--primary);
 }
 
 /* Where the letters sit side by side */

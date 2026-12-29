@@ -1,9 +1,8 @@
-
 name: Trigger Netlify Build at Midnight
 
 on:
   schedule:
-  - cron: "0 6 * * *"
+    - cron: "0 6 * * *"
 
 jobs:
   build:

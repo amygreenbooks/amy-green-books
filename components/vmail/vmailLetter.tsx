@@ -4,6 +4,7 @@ import { author } from "@/lib/siteConfig";
 import { BlogPost, resizeImage } from "@/lib/substack";
 
 import styles from "./vmailLetter.module.css";
+import { VMailLogo } from "./vmailLogo";
 
 export default function VMailLetter({ post }: { post: BlogPost }) {
   return (
@@ -46,14 +47,7 @@ export default function VMailLetter({ post }: { post: BlogPost }) {
         </div>
         <div className={styles.footer} aria-hidden="true">
           <span className={styles.more}>Keep reading →</span>
-          {/* Drawn from the real forms, with a Morse code V */}
-          <img
-            src="/media/v-mail-logo.svg"
-            alt=""
-            width={108}
-            height={22}
-            className={styles.logo}
-          />
+          <VMailLogo className={styles.logo} />
         </div>
       </div>
     </article>

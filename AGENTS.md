@@ -1,4 +1,5 @@
 <!-- posthog:setup:start -->
+
 ## PostHog
 
 This folder sends data to PostHog project 843155 on https://us.posthog.com, set in `posthog.json`. Start PostHog tasks with these commands:
@@ -12,4 +13,5 @@ This folder sends data to PostHog project 843155 on https://us.posthog.com, set 
 - Checking metrics or answering product questions: pass the HogQL on stdin, as in `hog query run - < query.sql` (see `hog skills search query data` for how to write HogQL)
 - Sending PostHog's browser requests through the app's own domain (reverse proxy): `hog skills read instrument-reverse-proxy`
 - Anything else: `hog skills search <keywords>`
+
 <!-- posthog:setup:end -->
