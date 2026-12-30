@@ -3,7 +3,7 @@ import cn from "classnames";
 import BookSummary from "@/components/book/bookSummary";
 import CldImage from "@/components/CldImage";
 import Markdown from "@/components/markdown";
-import NewsletterSection from "@/components/newsletter/newsletterSection";
+import VMailSection from "@/components/vmail/vmailSection";
 import { getContentData, getBooks } from "@/lib/content";
 
 type HomeContent = {
@@ -53,7 +53,7 @@ export default async function Page() {
         </section>
       )}
 
-      <NewsletterSection id="2157311" />
+      <VMailSection page="homepage" />
 
       <section>
         {books.slice(1).map((book, i) => (

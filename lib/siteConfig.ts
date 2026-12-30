@@ -46,6 +46,13 @@ export const socialLinks = {
   substack: "https://amygreenbooks.substack.com",
 };
 
+/** Shown wherever the Substack sign-up form is */
+export const newsletter = {
+  title: "Subscribe to my Newsletter",
+  description:
+    "In the Victory Mail Bag, I share news about my novels and a true story from WWII history every month.",
+};
+
 export const domain = "https://amygreenbooks.com";
 export const siteTitle = "Amy Lynn Green";
 export const author = "Amy Lynn Green";

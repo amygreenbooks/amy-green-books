@@ -11,9 +11,10 @@
   --black: hsl(0deg, 0%, 9%);
 
   /* Typography */
-  --font-family: "Inter", "avenir next", avenir, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial,
-    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-family:
+    "Inter", "avenir next", avenir, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --serif-font-family: "Playfair Display", serif;
 
   --line-height: 1.5;

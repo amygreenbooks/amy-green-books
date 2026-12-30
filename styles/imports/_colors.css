@@ -44,6 +44,10 @@
   background-color: var(--highlight);
 }
 
+.bg-transparent {
+  background-color: transparent;
+}
+
 .bg-white {
   background-color: var(--white);
 }
@@ -77,6 +81,7 @@
 }
 
 .bg-fix-primary:first-child {
-  box-shadow: var(--spacing-small) 0 0 var(--primary),
+  box-shadow:
+    var(--spacing-small) 0 0 var(--primary),
     -var(--spacing-small) 0 0 var(--primary);
 }
