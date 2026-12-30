@@ -23,7 +23,7 @@ export default function SubscribeStrip({
   location: "homepage_strip" | "newsletter_strip" | "footer";
   /**
    * White lines for dark backgrounds, like the microfilm V-mail was sent on.
-   * Leaves out the "From" box.
+   * Has a plain email field in place of the "To" and "From" boxes.
    */
   negative?: boolean;
 }) {
@@ -47,7 +47,7 @@ export default function SubscribeStrip({
         <div className={styles.boxes}>
           <div className={styles.to}>
             <label htmlFor={`${id}-email`} className={styles.label}>
-              To
+              {negative ? "Email" : "To"}
             </label>
             <input
               id={`${id}-email`}
