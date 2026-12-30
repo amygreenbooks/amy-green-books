@@ -119,6 +119,10 @@
     grid-template-columns: 3fr 2fr auto;
   }
 
+  .negative .boxes {
+    grid-template-columns: 1fr auto;
+  }
+
   .from {
     display: block;
     border-left: 1px solid var(--line);

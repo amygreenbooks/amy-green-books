@@ -21,7 +21,10 @@ export default function SubscribeStrip({
 }: {
   /** Where on the site the form is, to compare placements in PostHog */
   location: "homepage_strip" | "newsletter_strip" | "footer";
-  /** White lines for dark backgrounds, like the microfilm V-mail was sent on */
+  /**
+   * White lines for dark backgrounds, like the microfilm V-mail was sent on.
+   * Leaves out the "From" box.
+   */
   negative?: boolean;
 }) {
   // The homepage has this form twice: in the V-mail section and the footer
@@ -57,10 +60,12 @@ export default function SubscribeStrip({
               className={styles.input}
             />
           </div>
-          <div className={styles.from}>
-            <span className={styles.label}>From</span>
-            {author}
-          </div>
+          {!negative && (
+            <div className={styles.from}>
+              <span className={styles.label}>From</span>
+              {author}
+            </div>
+          )}
           <button type="submit" className={styles.button}>
             Subscribe
           </button>
