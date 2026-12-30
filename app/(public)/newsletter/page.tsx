@@ -1,5 +1,5 @@
 import Jumbotron from "@/components/header/jumbotron";
-import NewsletterSection from "@/components/newsletter/newsletterSection";
+import VMailSection from "@/components/vmail/vmailSection";
 import { PageType, getContentData } from "@/lib/content";
 
 export default async function NewsletterPage() {
@@ -12,7 +12,7 @@ export default async function NewsletterPage() {
         <Jumbotron title={title} subtitle={description} image={bannerImage} />
       )}
 
-      <NewsletterSection id="2157311" />
+      <VMailSection page="newsletter" />
     </>
   );
 }

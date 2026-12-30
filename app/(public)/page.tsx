@@ -53,7 +53,7 @@ export default async function Page() {
         </section>
       )}
 
-      <VMailSection />
+      <VMailSection page="homepage" />
 
       <section>
         {books.slice(1).map((book, i) => (

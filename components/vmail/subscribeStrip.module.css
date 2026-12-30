@@ -1,11 +1,15 @@
 .form {
   max-width: 44rem;
   margin: 0 auto 2.5rem;
+
+  --primary: #c33c40;
 }
 
 .strip {
   padding: 0.6rem;
   background: #f6f3ea;
+  /* The footer's text is white */
+  color: var(--black);
   box-shadow:
     0 1px 3px rgb(0 0 0 / 20%),
     0 8px 18px rgb(0 0 0 / 12%);

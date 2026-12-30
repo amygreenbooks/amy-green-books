@@ -1,12 +1,18 @@
 import DateCmp from "@/components/date";
-import SubstackLink from "@/components/substackLink";
+import SubstackLink, { SubstackLinkLocation } from "@/components/substackLink";
 import { author } from "@/lib/siteConfig";
 import { BlogPost, resizeImage } from "@/lib/substack";
 
 import styles from "./vmailLetter.module.css";
 import { VMailLogo } from "./vmailLogo";
 
-export default function VMailLetter({ post }: { post: BlogPost }) {
+export default function VMailLetter({
+  post,
+  location,
+}: {
+  post: BlogPost;
+  location: SubstackLinkLocation;
+}) {
   return (
     <article className={styles.letter}>
       <div className={styles.address}>
@@ -27,7 +33,7 @@ export default function VMailLetter({ post }: { post: BlogPost }) {
           {/* Stretched over the whole letter in CSS */}
           <SubstackLink
             href={post.link}
-            location="homepage_card"
+            location={location}
             postTitle={post.title}
             className={styles.link}
           >

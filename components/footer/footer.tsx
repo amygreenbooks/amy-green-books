@@ -2,9 +2,9 @@ import Link from "next/link";
 
 import { MenuItem, socialLinks } from "@/lib/siteConfig";
 
+import FooterNewsletter from "./footerNewsletter";
 import SocialIcon from "./socialIcon";
 import Svg from "./svg";
-import NewsletterSection from "../newsletter/newsletterSection";
 
 interface FooterProps {
   mainMenu: MenuItem[];
@@ -20,7 +20,7 @@ export default function Footer({ mainMenu }: FooterProps) {
               Amy Lynn Green
             </h1>
 
-            <NewsletterSection id="2157310" footer />
+            <FooterNewsletter />
           </div>
 
           <ul className="mb3 center flex-ns flex-wrap justify-between mw5 tc">

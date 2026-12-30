@@ -3,10 +3,12 @@
 import posthog from "posthog-js";
 import type { ReactNode } from "react";
 
+/** Where on the site the link is, to compare placements in PostHog */
+export type SubstackLinkLocation = "homepage_card" | "newsletter_card";
+
 interface SubstackLinkProps {
   href: string;
-  /** Where on the site the link is, to compare placements in PostHog */
-  location: "homepage_card" | "homepage_button";
+  location: SubstackLinkLocation;
   postTitle?: string;
   className?: string;
   children: ReactNode;

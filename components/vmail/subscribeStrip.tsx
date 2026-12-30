@@ -1,43 +1,56 @@
 "use client";
 
+import { useId } from "react";
+
+import cn from "classnames";
 import posthog from "posthog-js";
 
-import { author } from "@/lib/siteConfig";
+import { author, socialLinks } from "@/lib/siteConfig";
 
 import styles from "./subscribeStrip.module.css";
+import { typewriterFont } from "./typewriterFont";
 
 /**
  * The address boxes of a V-mail form, waiting for the reader's email. Substack
  * has no public sign-up API, so this opens its subscribe page with the address
  * filled in, and the reader confirms there.
  */
-export default function SubscribeStrip({ blogLink }: { blogLink: string }) {
+export default function SubscribeStrip({
+  location,
+  noteClassName = "grey-3",
+}: {
+  /** Where on the site the form is, to compare placements in PostHog */
+  location: "homepage_strip" | "newsletter_strip" | "footer";
+  /** Color of the note under the form */
+  noteClassName?: string;
+}) {
+  // The homepage has this form twice: in the V-mail section and the footer
+  const id = useId();
+
   return (
     <form
-      action={`${blogLink}/subscribe`}
+      action={`${socialLinks.substack}/subscribe`}
       target="_blank"
       rel="noreferrer"
-      className={styles.form}
+      className={cn(typewriterFont.variable, styles.form)}
       onSubmit={() =>
         // Only the click through: Substack doesn't report finished sign-ups
-        posthog.capture("substack_subscribe_started", {
-          location: "homepage_strip",
-        })
+        posthog.capture("substack_subscribe_started", { location })
       }
     >
       <div className={styles.strip}>
         <div className={styles.boxes}>
           <div className={styles.to}>
-            <label htmlFor="substack-email" className={styles.label}>
+            <label htmlFor={`${id}-email`} className={styles.label}>
               To
             </label>
             <input
-              id="substack-email"
+              id={`${id}-email`}
               type="email"
               name="email"
               placeholder="Your email address"
               autoComplete="email"
-              aria-describedby="substack-note"
+              aria-describedby={`${id}-note`}
               required
               className={styles.input}
             />
@@ -51,7 +64,10 @@ export default function SubscribeStrip({ blogLink }: { blogLink: string }) {
           </button>
         </div>
       </div>
-      <p id="substack-note" className="tc center f6 grey-3 mt3 mb0">
+      <p
+        id={`${id}-note`}
+        className={cn("tc center f6 mt3 mb0", noteClassName)}
+      >
         You’ll confirm on Substack. It’s free.
       </p>
     </form>
