@@ -18,7 +18,10 @@ export default async function VMailSection({
   const { posts } = await getBlog();
 
   return (
-    <section className={cn(typewriterFont.variable, styles.section)}>
+    <section
+      className={cn(typewriterFont.variable, styles.section)}
+      id="newsletter"
+    >
       <header className={cn(styles.header, "tc mb4")}>
         <h2 className="f2 b lh-title primary serif mb1">{newsletter.title}</h2>
         <p className="center grey-3 mb0">{newsletter.description}</p>
