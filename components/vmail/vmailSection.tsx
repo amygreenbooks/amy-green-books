@@ -4,6 +4,7 @@ import { Courier_Prime } from "next/font/google";
 import SubstackLink from "@/components/substackLink";
 import { getBlog } from "@/lib/substack";
 
+import SubscribeStrip from "./subscribeStrip";
 import VMailLetter from "./vmailLetter";
 import styles from "./vmailSection.module.css";
 
@@ -22,13 +23,15 @@ export default async function VMailSection() {
     <section className={cn(courierPrime.variable, styles.section)}>
       <header className={cn(styles.header, "tc mb4")}>
         <h2 className="f2 b lh-title primary serif mb1">
-          From {title.replace(/^The /, "the ")}
+          Book News from the Home Front
         </h2>
         <p className="center grey-3 mb0">
-          WWII trivia each month in 700 words or less, the length of a 1940s
-          V-mail&nbsp;form
+          {title} is my monthly letter, with news about my novels and a true
+          story from WWII&nbsp;history
         </p>
       </header>
+
+      <SubscribeStrip blogLink={link} />
 
       <div className={styles.letters}>
         {posts.slice(0, 3).map((post) => (
