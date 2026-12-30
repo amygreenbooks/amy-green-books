@@ -3,22 +3,39 @@
   margin: 0 auto 2.5rem;
 
   --primary: #c33c40;
+  --ink: var(--black);
+  --muted: var(--grey-3);
+  --line: hsl(0deg 0% 9% / 40%);
 }
 
 .strip {
   padding: 0.6rem;
   background: #f6f3ea;
-  /* The footer's text is white */
-  color: var(--black);
+  color: var(--ink);
   box-shadow:
     0 1px 3px rgb(0 0 0 / 20%),
     0 8px 18px rgb(0 0 0 / 12%);
   rotate: -0.4deg;
 }
 
-.boxes {
-  --line: hsl(0deg 0% 9% / 40%);
+.negative {
+  --ink: white;
+  --muted: rgb(255 255 255 / 75%);
+  --line: rgb(255 255 255 / 45%);
+}
 
+.negative .strip {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  rotate: none;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.boxes {
   display: grid;
   border: 1px solid var(--line);
   font-family: var(--typewriter-font-family), "Courier New", monospace;
@@ -37,7 +54,7 @@
 }
 
 .to:focus-within {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 
@@ -47,7 +64,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--grey-3);
+  color: var(--muted);
 }
 
 .input {
@@ -58,7 +75,7 @@
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--black);
+  color: var(--ink);
   font-family: inherit;
   /* iOS zooms in on fields with smaller text */
   font-size: max(16px, 0.8rem);
@@ -70,7 +87,7 @@
 
 .input::placeholder {
   font-size: inherit;
-  color: var(--grey-3);
+  color: var(--muted);
   opacity: 1;
 }
 
@@ -93,7 +110,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 

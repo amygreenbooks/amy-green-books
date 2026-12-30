@@ -19,7 +19,7 @@ export default function FooterNewsletter() {
         {newsletter.title}
       </h2>
       <p className="tc center mb4">{newsletter.description}</p>
-      <SubscribeStrip location="footer" noteClassName="light-gray" />
+      <SubscribeStrip location="footer" negative />
     </section>
   );
 }

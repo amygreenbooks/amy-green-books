@@ -17,12 +17,12 @@ import { typewriterFont } from "./typewriterFont";
  */
 export default function SubscribeStrip({
   location,
-  noteClassName = "grey-3",
+  negative = false,
 }: {
   /** Where on the site the form is, to compare placements in PostHog */
   location: "homepage_strip" | "newsletter_strip" | "footer";
-  /** Color of the note under the form */
-  noteClassName?: string;
+  /** White lines for dark backgrounds, like the microfilm V-mail was sent on */
+  negative?: boolean;
 }) {
   // The homepage has this form twice: in the V-mail section and the footer
   const id = useId();
@@ -32,7 +32,9 @@ export default function SubscribeStrip({
       action={`${socialLinks.substack}/subscribe`}
       target="_blank"
       rel="noreferrer"
-      className={cn(typewriterFont.variable, styles.form)}
+      className={cn(typewriterFont.variable, styles.form, {
+        [styles.negative]: negative,
+      })}
       onSubmit={() =>
         // Only the click through: Substack doesn't report finished sign-ups
         posthog.capture("substack_subscribe_started", { location })
@@ -64,10 +66,7 @@ export default function SubscribeStrip({
           </button>
         </div>
       </div>
-      <p
-        id={`${id}-note`}
-        className={cn("tc center f6 mt3 mb0", noteClassName)}
-      >
+      <p id={`${id}-note`} className={cn(styles.note, "tc center f6 mt3 mb0")}>
         You’ll confirm on Substack. It’s free.
       </p>
     </form>
