@@ -23,11 +23,11 @@ export default async function VMailSection() {
     <section className={cn(courierPrime.variable, styles.section)}>
       <header className={cn(styles.header, "tc mb4")}>
         <h2 className="f2 b lh-title primary serif mb1">
-          Book News from the Home Front
+          Subscribe to my Newsletter
         </h2>
         <p className="center grey-3 mb0">
-          {title} is my monthly letter, with news about my novels and a true
-          story from WWII&nbsp;history
+          In the Victory Mail Bag, I share news about my novels and a true story
+          from WWII history every month.
         </p>
       </header>
 
@@ -38,16 +38,6 @@ export default async function VMailSection() {
           <VMailLetter key={post.link} post={post} />
         ))}
       </div>
-
-      <p className="tc center mt4 mb0">
-        <SubstackLink
-          href={link}
-          location="homepage_button"
-          className="btn bg-transparent raise dib"
-        >
-          Open the mail bag →
-        </SubstackLink>
-      </p>
     </section>
   );
 }
