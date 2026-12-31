@@ -9,8 +9,6 @@ export const metadata: Metadata = {
   description,
 };
 
-/* eslint-disable @next/next/no-before-interactive-script-outside-document */
-
 export default async function RootLayout({
   children,
 }: {

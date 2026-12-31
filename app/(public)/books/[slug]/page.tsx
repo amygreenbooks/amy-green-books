@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getCldImageUrl } from "next-cloudinary";
 
 import Book3d from "@/components/book/book3d";
 import BookCover from "@/components/book/bookCover";
@@ -16,7 +17,8 @@ import {
   getContentData,
   getHistoryPages,
 } from "@/lib/content";
-import { author, domain } from "@/lib/siteConfig";
+import { isReleased } from "@/lib/contentDates";
+import { author } from "@/lib/siteConfig";
 
 import styles from "./book.module.css";
 
@@ -39,7 +41,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
     endorsements,
     paperTint,
   } = bookData.frontmatter;
-  const isReleased = releaseDate && Date.parse(releaseDate) < Date.now();
+  const released = isReleased(releaseDate);
 
   return (
     <article
@@ -51,7 +53,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
         <h1 className="f2 lh-title b i mb3 serif" itemProp="name">
           {title}
         </h1>
-        {!isReleased && releaseDate && (
+        {!released && releaseDate && (
           <p className="grey-3 b lh-title mb2">
             Releases:{" "}
             <DateComponent date={releaseDate} itemProp="datePublished" />
@@ -94,7 +96,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
           <Stamp src={stampImage} className={styles.stamp} />
           <div className={styles.purchaseContainer}>
             <h2 className="f3 b lh-title serif mb2">
-              {isReleased ? "Purchase today at" : "Pre-order now at"}
+              {released ? "Purchase today at" : "Pre-order now at"}
             </h2>
 
             <RetailerList retailers={retailers} />
@@ -149,6 +151,14 @@ export async function generateMetadata({
     "books",
     slug,
   );
+  const coverImageUrl = bookData.image
+    ? getCldImageUrl({
+        src: bookData.image.replace(/^\//, ""),
+        width: 648,
+        height: 1000,
+        format: "jpg",
+      })
+    : undefined;
   return {
     title: bookData.title,
     description: bookData.description,
@@ -161,16 +171,19 @@ export async function generateMetadata({
       releaseDate: bookData.releaseDate
         ? new Date(Date.parse(bookData.releaseDate)).toISOString()
         : undefined,
-      images: [
-        {
-          url: `${domain}${bookData.image}`,
-        },
-      ],
+      images: coverImageUrl
+        ? [
+            {
+              url: coverImageUrl,
+              alt: bookData.title,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       title: bookData.title,
       description: bookData.description,
-      images: [`${domain}${bookData.image}`],
+      images: coverImageUrl ? [coverImageUrl] : undefined,
     },
   };
 }

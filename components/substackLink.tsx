@@ -1,7 +1,8 @@
 "use client";
 
-import posthog from "posthog-js";
 import type { ReactNode } from "react";
+
+import posthog from "posthog-js";
 
 /** Where on the site the link is, to compare placements in PostHog */
 export type SubstackLinkLocation = "homepage_card" | "newsletter_card";
