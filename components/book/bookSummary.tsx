@@ -1,11 +1,12 @@
 import cn from "classnames";
 import Link from "next/link";
 
-import { BookType, MarkdownResult } from "@/lib/content";
+import { BookType, ContentSummary } from "@/lib/content";
 import { isReleased } from "@/lib/contentDates";
 
 import BookCover from "./bookCover";
 import styles from "./bookSummary.module.css";
+import RetailerLink from "./retailerLink";
 import Stamp from "./stamp";
 import DateCmp from "../date";
 
@@ -24,11 +25,11 @@ export default function BookSummary({
     },
   },
   flipped = false,
-  priority = false,
+  preload = false,
 }: {
-  readonly book: MarkdownResult<BookType>;
+  readonly book: ContentSummary<BookType>;
   readonly flipped?: boolean;
-  readonly priority?: boolean;
+  readonly preload?: boolean;
 }) {
   const released = isReleased(releaseDate);
   let retailer = null;
@@ -60,7 +61,7 @@ export default function BookSummary({
               title={title}
               image={image}
               spineImage={spineImage}
-              priority={priority}
+              preload={preload}
               animateIn
             />
           </Link>
@@ -83,14 +84,13 @@ export default function BookSummary({
               Learn more →
             </Link>
             {retailer && (
-              <a
+              <RetailerLink
+                name={retailer.name}
                 href={retailer.link}
-                target="_blank"
-                rel="noreferrer"
                 className="bg-primary white f6 btn raise ml2"
               >
                 {released ? "Purchase" : "Pre-Order Now!"}
-              </a>
+              </RetailerLink>
             )}
           </footer>
         </div>

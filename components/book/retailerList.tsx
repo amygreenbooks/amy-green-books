@@ -1,9 +1,6 @@
-"use client";
-
-import posthog from "posthog-js";
-
 import type { Retailer } from "@/lib/content";
 
+import RetailerLink from "./retailerLink";
 import styles from "./retailerList.module.css";
 
 export default function RetailerList({ retailers }: { retailers: Retailer[] }) {
@@ -15,18 +12,7 @@ export default function RetailerList({ retailers }: { retailers: Retailer[] }) {
     <ul className={styles.list}>
       {sorted.map(({ name, link }) => (
         <li key={link} className={styles.item}>
-          <a
-            className={styles.link}
-            target="_blank"
-            rel="noreferrer"
-            href={link}
-            onClick={() =>
-              posthog.capture("retailer_link_clicked", {
-                retailer_name: name,
-                link_url: link,
-              })
-            }
-          >
+          <RetailerLink name={name} href={link} className={styles.link}>
             {name}
             <svg
               className={styles.arrow}
@@ -40,7 +26,7 @@ export default function RetailerList({ retailers }: { retailers: Retailer[] }) {
                 strokeWidth="1.5"
               />
             </svg>
-          </a>
+          </RetailerLink>
         </li>
       ))}
     </ul>

@@ -49,7 +49,7 @@ export default async function Page() {
 
       {books.length > 0 && (
         <section>
-          <BookSummary book={books[0]} priority />
+          <BookSummary book={books[0]} preload />
         </section>
       )}
 

@@ -1,13 +1,14 @@
 import Link from "next/link";
 
+import { BookType, ContentSummary } from "@/lib/content";
+
 import styles from "./bookNavigation.module.css";
-import { MarkdownResult, BookType } from "../../lib/content";
 import CldImage from "../CldImage";
 
 function BookNavLink({
   id,
   frontmatter: { image, title, paperTint },
-}: MarkdownResult<BookType>) {
+}: ContentSummary<BookType>) {
   return (
     <Link
       href={`/books/${id}`}
@@ -28,7 +29,7 @@ function BookNavLink({
 export default function BookNavigation({
   otherBooks,
 }: {
-  otherBooks: MarkdownResult<BookType>[];
+  otherBooks: ContentSummary<BookType>[];
 }) {
   return (
     <>
