@@ -53,7 +53,7 @@ export const newsletter = {
     "In the Victory Mail Bag, I share news about my novels and a true story from WWII history every month.",
 };
 
-export const domain = "https://amygreenbooks.com";
+export const domain = "https://www.amygreenbooks.com";
 export const siteTitle = "Amy Lynn Green";
 export const author = "Amy Lynn Green";
 export const description =

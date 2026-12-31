@@ -1,12 +1,20 @@
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 import Script from "next/script";
 
-import { description, siteTitle, themeColor } from "@/lib/siteConfig";
+import { description, domain, siteTitle, themeColor } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.amygreenbooks.com"),
-  title: siteTitle,
+  metadataBase: new URL(domain),
+  title: `Admin | ${siteTitle}`,
   description,
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor,
 };
 
 /* eslint-disable @next/next/no-before-interactive-script-outside-document */
@@ -24,7 +32,6 @@ export default async function RootLayout({
           href="/media/safari-pinned-tab.svg"
           color={themeColor}
         />
-        <meta name="theme-color" content={themeColor} />
       </head>
       <body>
         {children}

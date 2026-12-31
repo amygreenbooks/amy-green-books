@@ -1,4 +1,5 @@
 import cn from "classnames";
+import { Metadata } from "next";
 
 import Jumbotron from "@/components/header/jumbotron";
 import { getContentData } from "@/lib/content";
@@ -6,6 +7,14 @@ import { getContentData } from "@/lib/content";
 import styles from "../contact.module.css";
 import ContactSuccess from "../contactSuccess";
 import { ContactType } from "../page";
+
+export const metadata: Metadata = {
+  title: "Message Sent",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function ContactSuccessPage() {
   const {

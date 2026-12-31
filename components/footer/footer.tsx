@@ -16,27 +16,29 @@ export default function Footer({ mainMenu }: FooterProps) {
       <footer className="bg-black ph3 pv4 white">
         <div className="mw7 center pt3">
           <div className="measure center mb4">
-            <h1 className="db center mb4 white f2 fw9 tc serif">
+            <p className="db center mb4 white f2 fw9 tc serif">
               Amy Lynn Green
-            </h1>
+            </p>
 
             <FooterNewsletter />
           </div>
 
-          <ul className="mb3 center flex-ns flex-wrap justify-between mw5 tc">
-            <li>
-              <Link href="/" className="link pv3 db lh-solid">
-                Home
-              </Link>
-            </li>
-            {mainMenu.map(({ title, url }) => (
-              <li key={url}>
-                <Link href={url} className="link pv3 db lh-solid">
-                  {title}
+          <nav aria-label="Footer">
+            <ul className="mb3 center flex-ns flex-wrap justify-between mw5 tc">
+              <li>
+                <Link href="/" className="link pv3 db lh-solid">
+                  Home
                 </Link>
               </li>
-            ))}
-          </ul>
+              {mainMenu.map(({ title, url }) => (
+                <li key={url}>
+                  <Link href={url} className="link pv3 db lh-solid">
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <ul className="mhn2 tc">
             <SocialIcon

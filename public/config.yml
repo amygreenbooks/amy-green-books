@@ -11,7 +11,7 @@ media_library:
     api_key: 673241598929331
 public_folder: "/media"
 publish_mode: editorial_workflow
-site_url: https://amygreenbooks.com
+site_url: https://www.amygreenbooks.com
 
 collections: # A list of collections the CMS should be able to edit
   - name: "books"

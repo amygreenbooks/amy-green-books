@@ -69,7 +69,7 @@ export default function BookSummary({
           className={`${styles.side} paper-1 br1 mh3 mw5-m ${styles["text-side"]}`}
         >
           <header>
-            <h3 className="f3 b i lh-title mb1 serif">{title}</h3>
+            <h2 className="f3 b i lh-title mb1 serif">{title}</h2>
             {!isReleased && (
               <p className="mid-gray lh-title mb2">
                 Releases: <DateCmp date={releaseDate} />

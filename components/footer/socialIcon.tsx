@@ -24,8 +24,14 @@ export default function SocialIcon({ svg, link, name }: SocialIconProps) {
         className="link bg-off-white black db relative br-100 pa2"
         aria-label={name}
       >
-        <svg width="16px" height="16px" className="db">
-          <use xlinkHref={`#${svg}`}></use>
+        <svg
+          width="16px"
+          height="16px"
+          className="db"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <use href={`#${svg}`} />
         </svg>
       </a>
     </li>

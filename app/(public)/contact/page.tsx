@@ -1,3 +1,5 @@
+import { Metadata } from "next";
+
 import Jumbotron from "@/components/header/jumbotron";
 import { getContentData } from "@/lib/content";
 
@@ -24,4 +26,15 @@ export default async function ContactPage() {
       <ContactForm content={content} />
     </>
   );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const {
+    frontmatter: { title, description },
+  } = await getContentData<ContactType>(null, "contact");
+
+  return {
+    title,
+    description,
+  };
 }
