@@ -64,12 +64,15 @@ const Book3d = ({
         sceneRef.current = created;
         // Also fires once straight away, which draws the first frame
         observer = new ResizeObserver(() => {
-          created.resize(
-            canvas.clientWidth,
-            canvas.clientHeight,
-            stage.clientHeight,
-          );
-          setReady(true);
+          if (
+            created.resize(
+              canvas.clientWidth,
+              canvas.clientHeight,
+              stage.clientHeight,
+            )
+          ) {
+            setReady(true);
+          }
         });
         observer.observe(stage);
       } catch (error) {

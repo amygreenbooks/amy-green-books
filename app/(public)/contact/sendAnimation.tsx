@@ -2,10 +2,9 @@ import { CSSProperties, useCallback, useEffect, useRef } from "react";
 
 import cn from "classnames";
 
+import contactStyles from "./contact.module.css";
 import ContactSuccess from "./contactSuccess";
 import styles from "./sendAnimation.module.css";
-
-import contactStyles from "./contact.module.css";
 
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;

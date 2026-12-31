@@ -30,13 +30,13 @@ export const viewport: Viewport = {
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--serif-font-family",
+  variable: "--font-playfair",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-family",
+  variable: "--font-inter",
   display: "swap",
 });
 

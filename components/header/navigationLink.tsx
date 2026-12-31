@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, MouseEventHandler } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import cn from "classnames";
 import Link from "next/link";
@@ -16,34 +16,50 @@ export default function NavigationLink({
   subMenus,
 }: MenuItem & { home?: boolean }) {
   const pathname = usePathname();
-  const active = pathname?.includes(url);
+  const active = pathname === url || pathname?.startsWith(`${url}/`);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const containerRef = useRef<HTMLLIElement>(null);
 
-  const showMenu: MouseEventHandler<HTMLButtonElement> = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setIsOpen(true);
-  };
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  }
 
   useEffect(() => {
-    const closeMenu = (event: MouseEvent) => {
-      event.preventDefault();
-      console.log("closing menu");
-      setIsOpen(false);
+    if (!isOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
     };
 
-    if (isOpen) {
-      console.log("adding close handler");
-      document.addEventListener("click", closeMenu);
-    }
-    return () => document.removeEventListener("click", closeMenu);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
-  const name = `menu-${title.replace(" ", "-")}`;
+  const name = `menu-${title.replace(/\s+/g, "-")}`;
 
   return (
     <li
+      ref={containerRef}
       className={cn("tc", styles.container, {
         [styles.home]: home,
         [styles.active]: active,
@@ -55,14 +71,13 @@ export default function NavigationLink({
             type="button"
             id={name}
             aria-haspopup="true"
-            aria-expanded="false"
+            aria-expanded={isOpen}
             className={styles["nav-link"]}
-            onClick={showMenu}
+            onClick={() => setIsOpen((open) => !open)}
           >
             {title}
           </button>
           <ul
-            role="menu"
             aria-labelledby={name}
             className={cn(styles.dropdown, { [styles.open]: isOpen })}
           >

@@ -1,8 +1,9 @@
 "use client";
 
-import posthog from "posthog-js";
-import NextError from "next/error";
 import { useEffect } from "react";
+
+import NextError from "next/error";
+import posthog from "posthog-js";
 
 export default function GlobalError({
   error,

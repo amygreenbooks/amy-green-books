@@ -1,10 +1,12 @@
 import cn from "classnames";
 import Link from "next/link";
 
+import { BookType, MarkdownResult } from "@/lib/content";
+import { isReleased } from "@/lib/contentDates";
+
 import BookCover from "./bookCover";
 import styles from "./bookSummary.module.css";
 import Stamp from "./stamp";
-import { BookType, MarkdownResult } from "../../lib/content";
 import DateCmp from "../date";
 
 export default function BookSummary({
@@ -28,12 +30,11 @@ export default function BookSummary({
   readonly flipped?: boolean;
   readonly priority?: boolean;
 }) {
-  const isReleased = !releaseDate || Date.parse(releaseDate) < Date.now();
+  const released = isReleased(releaseDate);
   let retailer = null;
   if (retailers && retailers.length > 0) {
-    retailer = retailers.reduce((acc, n) =>
-      n.name === "Baker Book House" ? n : acc,
-    );
+    retailer =
+      retailers.find((n) => n.name === "Baker Book House") ?? retailers[0];
   }
 
   return (
@@ -70,7 +71,7 @@ export default function BookSummary({
         >
           <header>
             <h2 className="f3 b i lh-title mb1 serif">{title}</h2>
-            {!isReleased && (
+            {!released && releaseDate && (
               <p className="mid-gray lh-title mb2">
                 Releases: <DateCmp date={releaseDate} />
               </p>
@@ -88,7 +89,7 @@ export default function BookSummary({
                 rel="noreferrer"
                 className="bg-primary white f6 btn raise ml2"
               >
-                {isReleased ? "Purchase" : "Pre-Order Now!"}
+                {released ? "Purchase" : "Pre-Order Now!"}
               </a>
             )}
           </footer>

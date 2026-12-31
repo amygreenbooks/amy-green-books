@@ -30,17 +30,36 @@ declare global {
   }
 }
 
-const getRecaptchaToken = (siteKey: string) =>
-  new Promise<string>((resolve, reject) => {
-    const { grecaptcha } = window;
-    if (!grecaptcha) {
-      reject(new Error("reCAPTCHA has not loaded"));
+const RECAPTCHA_LOAD_TIMEOUT_MS = 3000;
+const RECAPTCHA_POLL_INTERVAL_MS = 100;
+
+const waitForRecaptcha = () =>
+  new Promise<NonNullable<Window["grecaptcha"]>>((resolve, reject) => {
+    if (window.grecaptcha) {
+      resolve(window.grecaptcha);
       return;
     }
+
+    const deadline = Date.now() + RECAPTCHA_LOAD_TIMEOUT_MS;
+    const timer = window.setInterval(() => {
+      if (window.grecaptcha) {
+        window.clearInterval(timer);
+        resolve(window.grecaptcha);
+      } else if (Date.now() >= deadline) {
+        window.clearInterval(timer);
+        reject(new Error("reCAPTCHA has not loaded"));
+      }
+    }, RECAPTCHA_POLL_INTERVAL_MS);
+  });
+
+const getRecaptchaToken = async (siteKey: string) => {
+  const grecaptcha = await waitForRecaptcha();
+  return new Promise<string>((resolve, reject) => {
     grecaptcha.ready(() => {
       grecaptcha.execute(siteKey, { action: "contact" }).then(resolve, reject);
     });
   });
+};
 
 export default function ContactForm({
   content,
@@ -161,6 +180,8 @@ export default function ContactForm({
                       id="name"
                       name="name"
                       placeholder="Name"
+                      autoComplete="name"
+                      required
                       className="input w-100 mb2"
                       value={formState.name}
                       onChange={handleChange}
@@ -176,6 +197,8 @@ export default function ContactForm({
                       id="email"
                       name="email"
                       placeholder="Email"
+                      autoComplete="email"
+                      required
                       className="input w-100 mb2"
                       value={formState.email}
                       onChange={handleChange}
@@ -194,6 +217,7 @@ export default function ContactForm({
                     placeholder="Your message"
                     rows={8}
                     cols={80}
+                    required
                     className="textarea w-100"
                     value={formState.message}
                     onChange={handleChange}
@@ -213,7 +237,7 @@ export default function ContactForm({
                   </button>
                 </div>
                 {error && (
-                  <div>
+                  <div role="alert">
                     <p className={cn(styles.error, "mb0 mt2 b tc")}>{error}</p>
                   </div>
                 )}

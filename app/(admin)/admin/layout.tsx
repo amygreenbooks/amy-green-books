@@ -17,8 +17,6 @@ export const viewport: Viewport = {
   themeColor,
 };
 
-/* eslint-disable @next/next/no-before-interactive-script-outside-document */
-
 export default async function RootLayout({
   children,
 }: {

@@ -44,7 +44,7 @@ const SHADOW_BLUR = 1;
 const RADIANS_PER_PX = 0.01;
 
 export type BookScene = {
-  resize: (width: number, height: number, bookHeight: number) => void;
+  resize: (width: number, height: number, bookHeight: number) => boolean;
   grab: () => void;
   drag: (dx: number, dy: number) => void;
   release: () => void;
@@ -300,7 +300,13 @@ export async function createBookScene(
   }
 
   // Throws when WebGL is unavailable, which leaves the CSS book in place
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true });
+  let renderer: WebGLRenderer;
+  try {
+    renderer = new WebGLRenderer({ alpha: true, antialias: true });
+  } catch (error) {
+    wrap.dispose();
+    throw error;
+  }
   wrap.colorSpace = SRGBColorSpace;
   wrap.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
@@ -420,7 +426,7 @@ export async function createBookScene(
 
   return {
     resize(width, height, bookHeight) {
-      if (!width || !height || !bookHeight) return;
+      if (!width || !height || !bookHeight) return false;
       const inchesPerPx = COVER_HEIGHT / bookHeight;
       // Measured from the front cover rather than the middle of the book, so
       // that the cover is the same size as the CSS one
@@ -441,6 +447,7 @@ export async function createBookScene(
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(width, height);
       render();
+      return true;
     },
     grab() {
       held = true;

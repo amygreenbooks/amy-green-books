@@ -15,17 +15,28 @@ export default function Nav({ mainMenu }: { mainMenu: Array<MenuItem> }) {
 
   const [openDrawer, setOpenDrawer] = useState(false);
   const [animationsEnabled, setAnimationsEnabled] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const drawerRef = useRef<HTMLUListElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Close the drawer when the user clicks outside of it
+  // Close the drawer when the pathname changes
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (openDrawer) {
+      setAnimationsEnabled(true);
+      setOpenDrawer(false);
+    }
+  }
+
+  // Close the drawer when the user clicks outside of it or presses Escape
   useEffect(() => {
+    if (!openDrawer) return;
+
     const closeDrawer = (event: MouseEvent) => {
       if (
         (drawerRef.current &&
-          drawerRef.current.contains(event.target as HTMLElement)) ||
-        (buttonRef.current &&
-          buttonRef.current.contains(event.target as HTMLElement))
+          drawerRef.current.contains(event.target as Node)) ||
+        (buttonRef.current && buttonRef.current.contains(event.target as Node))
       ) {
         return;
       }
@@ -34,15 +45,20 @@ export default function Nav({ mainMenu }: { mainMenu: Array<MenuItem> }) {
       setOpenDrawer(false);
     };
 
-    document.addEventListener("mousedown", closeDrawer);
-    return () => document.removeEventListener("mousedown", closeDrawer);
-  }, []);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setAnimationsEnabled(true);
+        setOpenDrawer(false);
+      }
+    };
 
-  // Close the drawer when the pathname changes
-  useEffect(() => {
-    setAnimationsEnabled(true);
-    setOpenDrawer(false);
-  }, [pathname]);
+    document.addEventListener("mousedown", closeDrawer);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", closeDrawer);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openDrawer]);
 
   // Disable animations after a short timeout. This prevents them from
   // running when the page is resized between small and large breakpoints.
@@ -77,6 +93,7 @@ export default function Nav({ mainMenu }: { mainMenu: Array<MenuItem> }) {
         <div className="mw7 flex-ns justify-between items-center center">
           <div className="flex z-4 fixed static-ns w-100 w-auto-ns">
             <button
+              type="button"
               className={cn("dn-ns z-5", styles.menu, {
                 white: !isHome || openDrawer,
                 black: isHome && !openDrawer,
@@ -85,6 +102,8 @@ export default function Nav({ mainMenu }: { mainMenu: Array<MenuItem> }) {
               onClick={toggleNav}
               ref={buttonRef}
               aria-label="Navigation Menu"
+              aria-expanded={openDrawer}
+              aria-controls="main-nav-list"
             >
               <div className={styles.menuLines} />
             </button>
@@ -104,6 +123,7 @@ export default function Nav({ mainMenu }: { mainMenu: Array<MenuItem> }) {
             </Link>
           </div>
           <ul
+            id="main-nav-list"
             className={cn(
               "flex-wrap-ns bg-black justify-between flex-column flex-row-ns",
               "fixed top-3 left-0 z-3 w-100 static-ns",
