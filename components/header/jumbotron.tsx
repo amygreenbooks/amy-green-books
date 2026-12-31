@@ -1,5 +1,3 @@
-"use client";
-
 import cn from "classnames";
 
 import CldImage from "../CldImage";
@@ -18,7 +16,7 @@ export default function Jumbotron({ title, subtitle, image }: JumbotronProps) {
         fill
         alt=""
         className="of-cover br0"
-        priority
+        preload
         sizes="100vw"
       />
       <div className="mw7 center">

@@ -5,7 +5,6 @@ import Book3d from "@/components/book/book3d";
 import BookCover from "@/components/book/bookCover";
 import BookNavigation from "@/components/book/bookNavigation";
 import Endorsements from "@/components/book/endorsements";
-// import GoodReads from "@/components/book/goodReads";
 import HistoryLink from "@/components/book/historyLink";
 import RetailerList from "@/components/book/retailerList";
 import Stamp from "@/components/book/stamp";
@@ -113,7 +112,7 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
       </section>
 
       {history && (
-        <section className={styles.history}>
+        <div className={styles.history}>
           <HistoryLink
             href={`/history/${history.id}`}
             title={
@@ -127,10 +126,8 @@ export default async function BookPage({ params }: { params: BookPageParams }) {
               </>
             }
           />
-        </section>
+        </div>
       )}
-
-      {/* {isbn && <GoodReads className={styles.goodReads} isbn={isbn} />} */}
     </article>
   );
 }
