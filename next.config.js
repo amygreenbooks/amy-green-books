@@ -1,4 +1,6 @@
-const withBundleAnalyzer = require("@next/bundle-analyzer")({
+import bundleAnalyzer from "@next/bundle-analyzer";
+
+const withBundleAnalyzer = bundleAnalyzer({
   enabled: true,
 });
 
@@ -6,10 +8,13 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 let nextConfig = {
   reactStrictMode: true,
   output: "export",
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 if (process.env.ANALYZE === "true") {
   nextConfig = withBundleAnalyzer(nextConfig);
 }
 
-module.exports = nextConfig;
+export default nextConfig;
