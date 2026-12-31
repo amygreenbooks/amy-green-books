@@ -2,7 +2,7 @@ import cn from "classnames";
 
 import styles from "./bookCover.module.css";
 import CldImage from "../CldImage";
-import ScrollAnimation from "../util/animateOnScroll";
+import ScrollReveal from "../util/scrollReveal";
 
 const BookCover = ({
   title,
@@ -10,7 +10,7 @@ const BookCover = ({
   spineImage,
   className,
   animateIn = false,
-  priority = false,
+  preload = false,
   ...props
 }: {
   title: string;
@@ -18,7 +18,7 @@ const BookCover = ({
   spineImage?: string;
   className?: string;
   animateIn?: boolean;
-  priority?: boolean;
+  preload?: boolean;
 } & React.HTMLAttributes<HTMLElement>) => {
   const book = (
     <figure
@@ -34,7 +34,7 @@ const BookCover = ({
           alt=""
           width={58}
           height={500}
-          priority={priority}
+          preload={preload}
         />
       )}
 
@@ -44,17 +44,13 @@ const BookCover = ({
         alt={title}
         width={324}
         height={500}
-        priority={priority}
+        preload={preload}
       />
     </figure>
   );
 
   if (animateIn) {
-    return (
-      <ScrollAnimation animateIn="enter" initiallyVisible offset={300}>
-        {book}
-      </ScrollAnimation>
-    );
+    return <ScrollReveal>{book}</ScrollReveal>;
   }
 
   return book;

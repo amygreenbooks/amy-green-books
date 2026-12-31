@@ -1,31 +1,3 @@
-.anchor {
-  float: left;
-  padding-right: 0.2em;
-  margin-left: -0.8em;
-  color: #ccc;
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.anchor:hover {
-  color: var(--primary);
-  background-color: transparent;
-}
-
-.h:hover .anchor {
-  opacity: 1;
-}
-
-.anchor:focus {
-  color: var(--primary);
-  box-shadow: none !important;
-}
-
-.anchor svg {
-  height: 0.6em;
-}
-
 .h {
   font-weight: var(--bold-font-weight);
   line-height: 1.25;

@@ -1,4 +1,4 @@
-import { BookType, MarkdownResult } from "./content";
+import { BookType, ContentSummary } from "./content";
 
 export type MenuItem = {
   title: string;
@@ -13,7 +13,7 @@ function menuItem(title: string, url: string): MenuItem {
   };
 }
 
-function booksMenu(books: Array<MarkdownResult<BookType>>): Array<MenuItem> {
+function booksMenu(books: Array<ContentSummary<BookType>>): Array<MenuItem> {
   if (books.length > 1) {
     return [
       {
@@ -32,7 +32,7 @@ function booksMenu(books: Array<MarkdownResult<BookType>>): Array<MenuItem> {
 }
 
 export const mainMenu = (
-  books: Array<MarkdownResult<BookType>>,
+  books: Array<ContentSummary<BookType>>,
 ): Array<MenuItem> => [
   ...booksMenu(books),
   menuItem("Meet Amy", "/about"),

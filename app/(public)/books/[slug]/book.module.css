@@ -64,12 +64,6 @@
   grid-area: 8 / 1 / 9 / 8;
 }
 
-.goodReads {
-  grid-area: 9 / 1 / 10 / 8;
-  padding-left: var(--spacing-medium);
-  padding-right: var(--spacing-medium);
-}
-
 @media screen and (min-width: 50em) {
   .book {
     display: grid;
@@ -110,7 +104,6 @@
 
   .purchase,
   .bookNavigation,
-  .goodReads,
   .header,
   .history,
   .body {

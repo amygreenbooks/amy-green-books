@@ -27,7 +27,7 @@ export default async function RootLayout({
       <body>
         {children}
         <Script
-          src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"
+          src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
           strategy="beforeInteractive"
         ></Script>
       </body>
