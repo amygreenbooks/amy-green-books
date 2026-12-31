@@ -5,7 +5,7 @@ import MarkdownLink from "./typography/link";
 
 interface MarkdownProps {
   source: string;
-  noParagraph?: Boolean;
+  noParagraph?: boolean;
 }
 
 const Markdown = ({ source, noParagraph = false }: MarkdownProps) => {

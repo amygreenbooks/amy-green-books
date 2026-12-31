@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { notFound } from "next/navigation";
 
+import { compareByDateDesc, isReleased } from "./contentDates";
 import { compile } from "./markdownProcessor";
 
 const postsDirectory = path.join(process.cwd(), "content");
@@ -51,22 +52,15 @@ export async function getSortedContentData<
       }),
   );
 
-  // Sort posts by date
+  // Sort posts by date (newest first)
   return allData
-    .filter(
-      (d) => !d.frontmatter.date || Date.parse(d.frontmatter.date) < Date.now(),
-    )
-    .sort((a, b) => {
-      if (
-        !a.frontmatter.date ||
-        !b.frontmatter.date ||
-        a.frontmatter.date < b.frontmatter.date
-      ) {
-        return 1;
-      } else {
-        return -1;
-      }
-    });
+    .filter((d) => isReleased(d.frontmatter.date))
+    .sort((a, b) =>
+      compareByDateDesc(
+        { id: a.id, date: a.frontmatter.date },
+        { id: b.id, date: b.frontmatter.date },
+      ),
+    );
 }
 
 export function getAllContentIds(contentType: string): Array<string> {
