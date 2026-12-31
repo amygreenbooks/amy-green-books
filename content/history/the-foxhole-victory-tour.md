@@ -7,7 +7,7 @@ image: Sweethearts2_tioti0
 **Fact:** Many USO troupes who performed close to the front lines had near-misses like those portrayed in the novel, including harbor shellings, peril in the skies (even two plane crashes that resulted in entertainer fatalities), and impromptu dives into trenches at the sound of gunfire. Even major stars like Bob Hope weren’t exempt from danger. Reporter Ernie Pyle, in a column covering the touring company’s close encounters with air raids, said, “It isn’t often that a bomb falls so close that you can hear it whistle. But when you can hear a whole stack of them whistle at once, then it’s time to get weak all over and start sweating. The Hope troupe can now describe that ghastly sound.”
 
 <figure>
-  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/Sweethearts2_tioti0" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/Sweethearts2_tioti0 2x" width="580" />
+  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/Sweethearts2_tioti0" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/Sweethearts2_tioti0 2x" width="580" alt="The International Sweethearts of Rhythm" />
   <figcaption className="tc">The International Sweethearts of Rhythm</figcaption>
 </figure>
 
@@ -16,14 +16,14 @@ image: Sweethearts2_tioti0
 **Fact:** The WAAC (Women’s Auxiliary Army Corps) did transition to being fully a part of the army in the summer of 1943. The success of overseas companies in particular was a key part of this decision. Officers supervising the postal directory in Algiers marveled, “Since the WAACs have taken over with an entirely different attitude toward the job than the men who had previously handled it, the percentage of errors has decreased materially.” Because of the backlog of work, the women started out working from 8 until 9:30 PM until they’d caught up. First Office Martha Rogers (later Captain) makes a cameo in the novel—she was passed over for advancement at first because the Army didn’t feel she had the right “voice and command,” but she successfully rallied the North Africa WAACs during a time of low morale.
 
 <figure>
-  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/MarthaRaye_jjkcgm" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/MarthaRaye_jjkcgm 2x" width="580" />
+  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/MarthaRaye_jjkcgm" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/MarthaRaye_jjkcgm 2x" width="580" alt="Martha Raye entertaining U.S. Army 12th Air Force troops on a makeshift stage in North Africa" />
   <figcaption className="tc">Martha Raye entertains men of the U.S. Army 12th Air Force on a makeshift stage on the edge of the Sahara Desert in North Africa.</figcaption>
 </figure>
 
 **Fiction:** As far as I could find, the first USO group to tour North Africa was a collection of four more famous starlets, not one of the lesser-known variety units: Martha Raye, Carole Landis, Mitzi Mayfair, and Kay Francis. Like their fictional counterparts, though, they experienced the rough-and-tumble side of Army life: the hair-washing scene in the novel was inspired by their experiences. Unlike the non-celebrity performers, however, they returned home to great fanfare and a movie deal. Four Jills in a Jeep is a highly romanticized musical-comedy version of their adventures in North Africa. I chose to highlight several (fictional) no-name entertainers because of a quote I ran across by Gordon Fraser, a radio reporter covering life with the troops: “They might not be the biggest names in show business back home, but they’re headliners here, and if you could see the faces of the GIs watching their performance you would see why.”
 
 <figure>
-  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/Josephine_and_Helene_vu7dcp" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/Josephine_and_Helene_vu7dcp 2x" width="580" />
+  <img src="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_580,q_auto/Josephine_and_Helene_vu7dcp" srcSet="https://res.cloudinary.com/dlgzqc5p3/image/upload/f_auto,c_fill,w_1160,q_auto/Josephine_and_Helene_vu7dcp 2x" width="580" alt="Josephine Baker on the left and Hélène Benatar on the right" />
   <figcaption className="tc">Josephine Baker (left) and Hélène Benatar (right)</figcaption>
 </figure>
 

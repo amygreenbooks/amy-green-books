@@ -1,18 +1,31 @@
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 
 import Footer from "@/components/footer/footer";
 import Nav from "@/components/header/nav";
 import { getBooks } from "@/lib/content";
-import { description, mainMenu, siteTitle, themeColor } from "@/lib/siteConfig";
+import {
+  description,
+  domain,
+  mainMenu,
+  siteTitle,
+  themeColor,
+} from "@/lib/siteConfig";
 
 import "../../styles/main.css";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.amygreenbooks.com"),
-  title: siteTitle,
+  metadataBase: new URL(domain),
+  title: {
+    default: siteTitle,
+    template: `%s | ${siteTitle}`,
+  },
   description,
+};
+
+export const viewport: Viewport = {
+  themeColor,
 };
 
 const playfairDisplay = Playfair_Display({
@@ -42,7 +55,6 @@ export default async function RootLayout({
           href="/media/safari-pinned-tab.svg"
           color={themeColor}
         />
-        <meta name="theme-color" content={themeColor} />
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>
       <body className={styles.body}>

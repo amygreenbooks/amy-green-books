@@ -21,7 +21,15 @@
 }
 
 .skip a:focus {
-  position: static;
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 9999;
   width: auto;
   height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  text-decoration: none;
 }

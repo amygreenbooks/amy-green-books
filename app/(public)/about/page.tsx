@@ -31,5 +31,5 @@ export default async function AboutPage() {
 }
 
 export const metadata: Metadata = {
-  title: "About Amy Lynn Green",
+  title: "Meet Amy",
 };

@@ -6,7 +6,7 @@ import Typewriter from "./typewriter";
 export default function ContactSuccess() {
   return (
     <>
-      <span className={styles.seal}>
+      <span className={styles.seal} aria-hidden="true">
         <span className={styles.embossed}>
           <Typewriter className={styles.typewriter} />
         </span>

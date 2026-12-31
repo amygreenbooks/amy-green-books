@@ -1,4 +1,7 @@
+import { Metadata } from "next";
+
 import { HistoryType, getContentData, getHistoryPages } from "@/lib/content";
+import { author } from "@/lib/siteConfig";
 
 import HistoryLayout from "./historyLayout";
 import HistorySummary from "./historySummary";
@@ -25,4 +28,17 @@ export default async function HistoryPage() {
       </div>
     </HistoryLayout>
   );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const {
+    frontmatter: { title },
+  } = await getContentData<HistoryType>("history", "index", {
+    noParagraph: true,
+  });
+
+  return {
+    title,
+    description: `Explore the real World War II history behind ${author}'s historical fiction novels.`,
+  };
 }

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { HistoryType, getAllContentIds, getContentData } from "@/lib/content";
+import { author } from "@/lib/siteConfig";
 
 import HistoryLayout from "../historyLayout";
 
@@ -57,5 +58,6 @@ export async function generateMetadata({
   } = await getContentData<HistoryType>(contentType, slug);
   return {
     title: `The History Behind ${title}`,
+    description: `Explore the real World War II history behind ${title} by ${author}.`,
   };
 }
