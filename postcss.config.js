@@ -1,4 +1,4 @@
-module.exports = {
+const config = {
   plugins: {
     "postcss-flexbugs-fixes": {},
     "postcss-import": {},
@@ -14,3 +14,5 @@ module.exports = {
     "postcss-custom-media": {},
   },
 };
+
+export default config;
