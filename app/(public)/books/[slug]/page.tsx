@@ -178,9 +178,17 @@ export async function generateMetadata({
         : undefined,
     },
     twitter: {
+      card: "summary_large_image",
       title: bookData.title,
       description: bookData.description,
-      images: coverImageUrl ? [coverImageUrl] : undefined,
+      images: [
+        {
+          url: `/books/${slug}/twitter-card.png`,
+          width: 1200,
+          height: 630,
+          alt: `${bookData.title} by ${author}`,
+        },
+      ],
     },
   };
 }
